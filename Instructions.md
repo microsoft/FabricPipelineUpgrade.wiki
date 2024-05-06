@@ -15,7 +15,7 @@
 
 ## Import the pipeline into Fabric
 1) Open Microsoft Fabric UX and navigate to your workspace.
-2) Open a Windows PowerShell terminal. Ensure that the PowerShell version is at least 7.
+2) Open a Windows PowerShell terminal **AS ADMIN**. Ensure that the PowerShell version is at least 7.
 3) Open a text document. You don't need to name it or save it; just open it.
 4) Copy the contents of "FabUp.txt" into that new text document.
 5) Replace the `cluster`, `workspace`, and `resolutionsFilename` options with your own.
