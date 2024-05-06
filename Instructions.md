@@ -16,19 +16,20 @@
 ## Import the pipeline into Fabric
 1) Open Microsoft Fabric UX and navigate to your workspace.
 2) Open a Windows PowerShell terminal **AS ADMIN**. Ensure that the PowerShell version is at least 7.
-3) Open a text document. You don't need to name it or save it; just open it.
-4) Copy the contents of "FabUp.txt" into that new text document.
-5) Replace the `cluster`, `workspace`, and `resolutionsFilename` options with your own.
-6) In Fabric UX, open the developer pane (e.g., F12).
-7) Click the "Console" tab in the developer pane.
-8) Next to the ">" prompt, type `powerBIAccessToken` and hit enter.
-9) Copy the access token. It's okay to copy the open and close single quotes.
-10) Return to your text document and replace `fabricToken` option value with the access token you just copied.
-11) Now, copy the entire contents of your text document.
-12) Return to your PowerShell terminal and paste the command line there.
-13) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
-14) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
-15) Ta da.
+3) In order to run the PowerShell script later, you will need to `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
+4) Open a text document. You don't need to name it or save it; just open it.
+5) Copy the contents of "FabUp.txt" into that new text document.
+6) Replace the `cluster`, `workspace`, and `resolutionsFilename` options with your own.
+7) In Fabric UX, open the developer pane (e.g., F12).
+8) Click the "Console" tab in the developer pane.
+9) Next to the ">" prompt, type `powerBIAccessToken` and hit enter.
+10) Copy the access token. It's okay to copy the open and close single quotes.
+11) Return to your text document and replace `fabricToken` option value with the access token you just copied.
+12) Now, copy the entire contents of your text document.
+13) Return to your PowerShell terminal and paste the command line there.
+14) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
+15) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
+16) Ta da.
 
 ## The Resolutions file
 The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
