@@ -30,6 +30,8 @@
 14) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
 15) Ta da.
 
-
+## The Resolutions file
+The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
+Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection correlates to which ADF LinkedService.
 
 
