@@ -1,1 +1,35 @@
-Welcome to the FabricUpgrade wiki!
+# How to upgrade an ADF Pipeline.
+## Export the pipeline from ADF
+1) Open ADF Studio.
+2) Select the pipeline you wish to upgrade.
+3) Hover over the name of the pipeline in the left pane.
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/c55189ca-5755-4f12-9846-7a4353fb79d7)
+
+4) Click on the three dots that appear to the right of the pipeline name. A menu will pop-up.
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/642c9647-5170-4739-aa1a-7fd65bb8ee03)
+
+5) Select "Download support files"
+6) ADF Studio will download a file into your "Downloads" folder. The file will be named `<your pipeline name>_support_live.zip`.
+
+## Import the pipeline into Fabric
+1) Open Microsoft Fabric UX and navigate to your workspace.
+2) Open a Windows PowerShell terminal. Ensure that the PowerShell version is at least 7.
+3) Open a text document. You don't need to name it or save it; just open it.
+4) Copy the contents of "FabUp.txt" into that new text document.
+5) Replace the `cluster`, `workspace`, and `resolutionsFilename` options with your own.
+6) In Fabric UX, open the developer pane (e.g., F12).
+7) Click the "Console" tab in the developer pane.
+8) Next to the ">" prompt, type `powerBIAccessToken` and hit enter.
+9) Copy the access token. It's okay to copy the open and close single quotes.
+10) Return to your text document and replace `fabricToken` option value with the access token you just copied.
+11) Now, copy the entire contents of your text document.
+12) Return to your PowerShell terminal and paste the command line there.
+13) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
+14) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
+15) Ta da.
+
+
+
+
