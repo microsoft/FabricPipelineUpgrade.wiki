@@ -15,26 +15,30 @@
 
 ## Import the pipeline into Fabric
 1) Open Microsoft Fabric UX and navigate to your workspace.
-2) Open a Windows PowerShell terminal **AS ADMIN**.
-   a) Ensure that the PowerShell version is at least 7.
-   b) If you do not have Windows PowerShell 7 (x64), you will need to download and install it.
-3) In order to run the PowerShell script later, you will need to `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
-4) Open a text document. You don't need to name it or save it; just open it.
-5) Copy the contents of "FabUp.txt" into that new text document.
-6) Replace the `cluster`, `workspace`, and `resolutionsFilename` options with your own.
-7) In Fabric UX, open the developer pane (e.g., F12).
-8) Click the "Console" tab in the developer pane.
-9) Next to the ">" prompt, type `powerBIAccessToken` and hit enter.
-10) Copy the access token. It's okay to copy the open and close single quotes.
-11) Return to your text document and replace `fabricToken` option value with the access token you just copied.
-12) Now, copy the entire contents of your text document.
-13) Return to your PowerShell terminal and paste the command line there.
-14) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
-15) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
-16) Ta da.
+2) If you do not have Windows PowerShell 7 (x64), then you will need to download and install it.
+3) Open a Windows PowerShell 7 (x64) terminal **AS ADMIN**.
+4) In order to run the PowerShell script later, you will need to `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
+5) Open a text document. You don't need to name it or save it; just open it.
+6) Copy the contents of "FabUp.txt" into that new text document.
+7) Replace the `cluster`, `workspace`, and `resolutionsFilename` options with your own.
+8) In Fabric UX, open the developer pane (e.g., F12).
+9) Click the "Console" tab in the developer pane.
+10) Next to the ">" prompt, type `powerBIAccessToken` and hit enter.
+11) Copy the access token. It's okay to copy the open and close single quotes.
+12) Return to your text document and replace `fabricToken` option value with the access token you just copied.
+13) Now, copy the entire contents of your text document.
+14) Return to your PowerShell terminal and paste the command line there.
+15) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
+16) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
+17) Ta da.
 
 ## The Resolutions file
 The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
 Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection correlates to which ADF LinkedService.
+
+To do this, you will need to create a `Resolutions.json` file. You can start with the example included in this project.
+
+Note that this is an array of Resolution objects, and each object must include the `type`, `key`, and `value` fields.
+The `type` will typically be `"LinkedServiceToConnection"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the Fabric Connection.
 
 
