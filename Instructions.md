@@ -15,7 +15,9 @@
 
 ## Import the pipeline into Fabric
 1) Open Microsoft Fabric UX and navigate to your workspace.
-2) Open a Windows PowerShell terminal **AS ADMIN**. Ensure that the PowerShell version is at least 7. If you do not have Windows PowerShell 7 (x64), you will need to download and install it.
+2) Open a Windows PowerShell terminal **AS ADMIN**.
+   a) Ensure that the PowerShell version is at least 7.
+   b) If you do not have Windows PowerShell 7 (x64), you will need to download and install it.
 3) In order to run the PowerShell script later, you will need to `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 4) Open a text document. You don't need to name it or save it; just open it.
 5) Copy the contents of "FabUp.txt" into that new text document.
