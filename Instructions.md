@@ -4,7 +4,7 @@
 2) Select the pipeline you wish to upgrade.
 3) Hover over the name of the pipeline in the left pane.
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/c55189ca-5755-4f12-9846-7a4353fb79d7)
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/412edfc3-f142-437b-94ea-75cccaae97dc)
 
 4) Click on the three dots that appear to the right of the pipeline name. A menu will pop-up.
 
