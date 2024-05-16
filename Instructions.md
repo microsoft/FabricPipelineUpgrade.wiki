@@ -23,8 +23,8 @@
 7) Replace the `cluster`, `workspace`, and `resolutionsFilename` options with your own.
 8) In Fabric UX, open the developer pane (e.g., F12).
 9) Click the "Console" tab in the developer pane.
-10) Next to the ">" prompt, type `powerBIAccessToken` and hit enter.
-11) Copy the access token. It's okay to copy the open and close single quotes.
+10) Next to the ">" prompt, type `powerBIAccessToken` and hit Enter.
+11) Copy the access token: Hover over the string, right-click, and select "Copy string value."
 12) Return to your text document and replace `fabricToken` option value with the access token you just copied.
 13) Now, copy the entire contents of your text document.
 14) Return to your PowerShell terminal and paste the command line there.
