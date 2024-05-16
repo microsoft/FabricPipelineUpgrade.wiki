@@ -44,6 +44,10 @@ You can choose any name you'd like, and you can put this file anywhere you'd lik
 17) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
 18) Ta da.
 
+The Fabric Upgrade fails, then the PowerShell script will show you the reason.
+The "details" in the response should be helpful.
+(Unless it's a Resolutions failure; then, see below).
+
 ## The Resolutions file
 The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
 Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection correlates to which ADF LinkedService.
