@@ -1,4 +1,15 @@
 # How to upgrade an ADF Pipeline.
+## Prepare your environment
+### Clone this repository
+Clone this repository to your local machine.
+
+### Create a Resolutions file
+In the same folder as the PowerShell script, create a new folder and name it anything you like.
+
+In that new folder, add a new empty file named "Resolutions.json".
+
+You can choose any name you'd like, and you can put this file anywhere you'd like, but this is the easiest way to proceed.
+
 ## Export the pipeline from ADF
 1) Open ADF Studio.
 2) Select the pipeline you wish to upgrade.
@@ -28,9 +39,10 @@
 12) Return to your text document and replace `fabricToken` option value with the access token you just copied.
 13) Now, copy the entire contents of your text document.
 14) Return to your PowerShell terminal and paste the command line there.
-15) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
-16) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
-17) Ta da.
+15) If you do NOT include the `-resolutionsFilename` in your command line, then the PowerShell script will prompt you to select one.
+16) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
+17) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
+18) Ta da.
 
 ## The Resolutions file
 The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
