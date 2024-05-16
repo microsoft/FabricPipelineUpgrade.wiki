@@ -6,7 +6,7 @@ Clone this repository to your local machine.
 ### Create a Resolutions file
 In the same folder as the PowerShell script, create a new folder and name it anything you like.
 
-In that new folder, add a new empty file named "Resolutions.json".
+Copy `Resolutions.json` into that new folder.
 
 You can choose any name you'd like, and you can put this file anywhere you'd like, but this is the easiest way to proceed.
 
