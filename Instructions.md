@@ -39,6 +39,17 @@ Therefore, you will need to help by making the Fabric Connection(s) yourself and
 To do this, you will need to create a `Resolutions.json` file. You can start with the example included in this project.
 
 Note that this is an array of Resolution objects, and each object must include the `type`, `key`, and `value` fields.
-The `type` will typically be `"LinkedServiceToConnection"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the Fabric Connection.
+The `type` will typically be `"LinkedServiceToConnection"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the **Fabric** Connection.
+
+If you intend to upgrade an ADF ExecutePipeline Activity, then you will need to add a "CredentialConnection" to your Resolutions.
+Use the Fabric UX to create/find a CredentialConnection, and add it to your Resolutions file:
+```
+{
+  "type": "CredentialConnection",
+  "key": "user",
+  "value": "<GUID of your Credential Connection>"
+}
+```
+
 
 
