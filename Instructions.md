@@ -63,5 +63,7 @@ Use the Fabric UX to create/find a CredentialConnection, and add it to your Reso
 }
 ```
 
+If a Fabric Upgrade fails because the Upgrader needs one or more Resolutions, the PowerShell script will add entries to the Resolutions file. You will need to open this file and fix the TODOs by filling in the `value` in each new Resolution entry.
+
 
 
