@@ -7,7 +7,7 @@ LinkedService parameters are not supported, and there is no intention to support
 
 Global Configuration/Parameters are not supported.
 
-`pipeline().Pipeline`
+`pipeline().Pipeline` is not a supported pipeline property.
 
 # Supported Datasets
 ## Currently supported
@@ -26,7 +26,7 @@ AppendVariable
 
 CopyActivity for the supported Datasets
 
-ExecutePipeline (deprecated Form)
+ExecutePipeline (deprecated Form and new Form)
 
 ForEach
 
@@ -47,6 +47,5 @@ Wait
 Web
 
 ## Intend to support for M0
-ExecutePipeline (new Form)
 
 GetMetadata
