@@ -39,7 +39,7 @@ You can choose any name you'd like, and you can put this file anywhere you'd lik
 12) Return to your text document and replace `fabricToken` option value with the access token you just copied.
 13) Now, copy the entire contents of your text document.
 14) Return to your PowerShell terminal and paste the command line there.
-15) You can include the `-resolutionsFilename` in your command line if you wish; if you don't, then the PowerShell script will prompt you to select one.
+15) You can include the `-resolutionsFilename` in your command line if you wish. If you don't, then the PowerShell script will prompt you to select one. Please select the copy you created earlier, not the original one.
 16) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
 17) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
 18) Ta da.
