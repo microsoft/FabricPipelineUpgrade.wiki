@@ -19,4 +19,4 @@ The prioritization of your report depends, in part, on how helpful you can be in
 # Where to send your bug report or feature request
 You can file a bug report or feature request by sending an email to the "ADF Pipeline Upgrader" <adfupgrader@microsoft.com> distribution list.
 
-If we cannot quickly solve your problem via email, then we will file a bug or feature request in this repository.
+If we cannot quickly solve your problem via email, then we will file a bug or feature request in an ADO repository.
