@@ -2,7 +2,7 @@
 
 ADF and Fabric have so many activities and datasets, and so many options within each of these, that we won't get _everything_ right the first time.
 
-You, dear participant, are an essential part of the process of improving this product! If you see something wrong, or see something missing, please file a bug or feature request as described below.
+You, dear participant, play an essential role in improving this product! If you see something wrong, or see something missing, please file a bug or feature request as described below.
 
 # What a useful report should include
 
