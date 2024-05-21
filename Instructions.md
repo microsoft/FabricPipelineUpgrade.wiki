@@ -1,4 +1,4 @@
-# How to upgrade an ADF Pipeline.
+# How to upgrade an ADF Pipeline
 ## Prepare your environment
 ### Clone this repository
 Clone this repository to your local machine.
