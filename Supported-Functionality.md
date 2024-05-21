@@ -17,8 +17,8 @@ Blob - JSON and Binary formats.
 
 Azure SQL Database.
 
-## Intend to support for M0
-SQL Database
+
+SQL Server
 
 # Supported Activities
 ## Currently supported
@@ -31,6 +31,8 @@ ExecutePipeline (deprecated Form and new Form)
 ForEach
 
 If
+
+GetMetadata
 
 Lookup (for supported Datasets)
 
@@ -45,7 +47,3 @@ Until
 Wait
 
 Web
-
-## Intend to support for M0
-
-GetMetadata
