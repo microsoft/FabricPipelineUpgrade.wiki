@@ -1,7 +1,10 @@
 # How to upgrade an ADF Pipeline
 ## Prepare your environment
 ### Clone this repository
-Clone this repository to your local machine.
+Clone this repository to your local machine:
+```
+git clone https://github.com/microsoft/FabricUpgrade.wiki.git
+```
 
 ### Create a Resolutions file
 In the same folder as the PowerShell script, create a new folder and name it anything you like.
