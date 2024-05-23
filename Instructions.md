@@ -39,6 +39,10 @@ You can choose any name you'd like, and you can put this file anywhere you'd lik
 9) Click the "Console" tab in the developer pane.
 10) Next to the ">" prompt, type `powerBIAccessToken` and hit Enter.
 11) Copy the access token: Hover over the string, right-click, and select "Copy string value."
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/6435fb6c-db81-4d93-a655-9272608d12ff)
+
+
 12) Return to your text document and replace `fabricToken` option value with the access token you just copied.
 13) Now, copy the entire contents of your text document.
 14) Return to your PowerShell terminal and paste the command line there.
