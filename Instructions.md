@@ -3,7 +3,7 @@
 ### Clone this repository
 Clone this repository to your local machine:
 ```
-git clone https://github.com/microsoft/FabricUpgrade.wiki.git
+git clone https://github.com/microsoft/FabricUpgrade.git
 ```
 
 ### Create a Resolutions file
