@@ -29,7 +29,7 @@ You can choose any name you'd like, and you can put this file anywhere you'd lik
 
 ## Import the pipeline into Fabric
 1) Open Microsoft Fabric UX and navigate to your workspace.
-2) If you do not have Windows PowerShell 7 (x64), then you will need to download and install it.
+2) If you do not have Windows PowerShell 7 (x64), then you will need to download and install it: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4
 3) Open a Windows PowerShell 7 (x64) terminal **AS ADMIN**.
 4) In order to run the PowerShell script later, you will need to `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 5) Open a text document. You don't need to name it or save it; just open it.
