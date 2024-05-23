@@ -34,7 +34,7 @@ You can choose any name you'd like, and you can put this file anywhere you'd lik
 4) In order to run the PowerShell script later, you will need to `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 5) Open a text document. You don't need to name it or save it; just open it.
 6) Copy the contents of "FabUp.txt" into that new text document.
-7) Replace the `cluster` and `workspace` option values with your own.
+7) Replace the `cluster` with the cluster that holds your workspace and `workspace` option values with your workspaceId.
 8) In Fabric UX, open the developer pane (e.g., F12).
 9) Click the "Console" tab in the developer pane.
 10) Next to the ">" prompt, type `powerBIAccessToken` and hit Enter.
