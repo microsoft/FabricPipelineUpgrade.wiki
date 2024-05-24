@@ -64,7 +64,7 @@ To do this, you will need to create a `Resolutions.json` file. You can start wit
 Note that this is an array of Resolution objects, and each object must include the `type`, `key`, and `value` fields.
 The `type` will typically be `"LinkedServiceToConnection"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the **Fabric** Connection.
 
-### How to get the GUID for your connection:
+### How to get the GUID for your connection
 1) Click on the "gear" in the upper right and select "Manage connections and gateways."
 2) If you don't see this menu item, then you need to click on the _other_ gear.
 3) Create a new connection, if you need to do so.
@@ -78,11 +78,33 @@ The `type` will typically be `"LinkedServiceToConnection"`. The `key` is the nam
 
 6) From the popup pane, copy the "Connection ID":
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/5f1af860-ca0b-4cbe-afba-6788b0b62d81)
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/3be85c25-c65f-491e-a88c-7dbb787d17a5)
 
 ### Credential Connection
 If you intend to upgrade an ADF ExecutePipeline Activity, then you will need to add a "CredentialConnection" to your Resolutions.
-Use the Fabric UX to create/find a CredentialConnection, and add it to your Resolutions file:
+Use the Fabric UX to create/find a CredentialConnection:
+1) Click on the "gear" in the upper-right, and select "Manage connections and gateways".
+2) If you don't see this menu item, then you need to click on the _other_ gear.
+3) Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/67c3f012-222f-4719-970f-c56eab8b05df)
+
+4) In the New Connection pane that appears, fill out the fields as shown, and then click the "Edit credentials" link:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/aa73ce7b-122d-4780-b9b5-50a7b8efd1b0)
+
+5) When a browser window pops up, select your account.
+6) Now the New Connection pane will look like this:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/f87dfa8d-b9ca-4410-8dfd-cb431ce8c2ca)
+
+7) Click "Create".
+8) The New Connection pane will be replaced by a Settings pane. Copy the Connection ID:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/7e358815-9ef3-4997-bc90-6e074e5293a4)
+
+9) Paste that Connection GUID into the Resolution in your Resolutions file:
+
 ```
 {
   "type": "CredentialConnection",
