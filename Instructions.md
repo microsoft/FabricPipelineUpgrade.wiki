@@ -61,8 +61,8 @@ The next section will tell you the final form of using this tool, but you can wa
 2) Open Microsoft Fabric UX and navigate to your Data Factory workspace.
 
 ### Note your region
-Your workspace is going to be in a region like "daily," "dxt," "msit," or "prod".
-Do note this; you'll need this information later.
+Your workspace is in in a **region** like `daily`, `dxt`, `msit`, or `prod`.
+Do make a note this region; you'll need this information later.
 
 ### Find your workspace ID - Not "My Workspace"
 If you have selected the "My Workspace," then you will need to work pretty hard to get your workspace ID.
@@ -87,7 +87,7 @@ If you are using "My Workspace," then you will need to follow these steps.
 8) In that tab, search for "externalWorkspaces".
 9) Look for the "objectId" field in that JSON block.
 10) I _think_ that's your workspace ID.
-11) Copy that into your blank text document.
+11) Copy that GUID into your blank text document.
 
 If there's a better way to do this, let me know!
 
@@ -105,7 +105,6 @@ Perhaps, someday, there will be.
 
 5) Paste this value into your blank text document.
 
-
 ## It's time to Upgrade
 Go to the folder where you left your support file, right-click on the file, and select "Copy as path".
 Copy that into your blank text document.
@@ -120,7 +119,6 @@ Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResour
 ```
 Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
 ```
-
 3) If your Region is `prod`, then you can omit that parameter; `prod` is the default value.
 4) Ta da.
 
@@ -185,7 +183,6 @@ Use the Fabric UX to create/find a Credential Connection:
   "value": "<GUID of your Credential Connection>"
 }
 ```
-
 
 If a Fabric Upgrade fails because the Upgrader needs one or more Resolutions, then you will need to open your Resolutions file, add the new Resolution entries, and try again.
 
