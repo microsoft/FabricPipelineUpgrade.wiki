@@ -28,7 +28,7 @@ If this complains about signing or such, type:
 
 And try again.
 
-### Check you installation
+### Check your installation
 In PowerShell, type
 
 `Get-Command -Module Microsoft.FabricUpgrade`
@@ -36,8 +36,6 @@ In PowerShell, type
 and you should see:
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/7ca8f3d8-e893-430a-8c98-24c8d9939816)
-
-
 
 
 ## Export the pipeline from ADF
@@ -53,21 +51,70 @@ and you should see:
 
 5) Select "Download support files"
 6) ADF Studio will download a file into your "Downloads" folder. The file will be named `<your pipeline name>_support_live.zip`.
+7) You can leave the file there, or you can move it to another folder.
 
-## Import the pipeline into Fabric
-1) Open Microsoft Fabric UX and navigate to your workspace.
-2) If you do not have Windows PowerShell 7 (x64), then you will need to download and install it: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4
-3) Open a Windows PowerShell 7 (x64) terminal **AS ADMIN**.
-4) In order to run the PowerShell script later, you will need to `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
-5) Open a text document. You don't need to name it or save it; just open it.
-6) Copy the contents of "FabUp.txt" into that new text document.
-7) Replace the `cluster` with the cluster that holds your workspace and `workspace` option values with your workspaceId.
-8) In Fabric UX, open the developer pane (e.g., F12).
-9) Click the "Console" tab in the developer pane.
-10) Next to the ">" prompt, type `powerBIAccessToken` and hit Enter.
-11) Copy the access token: Hover over the string, right-click, and select "Copy string value."
+## Check out the tutorial!
+The next section will tell you the final form of using this tool, but you can walk through it more gently if you follow the tutorial in the FabricUpgrade Wiki: (TODO)
+
+## Collect useful information from your Fabric workspace
+1) Open a blank text document, into which you will be copying some information from your workspace.
+2) Open Microsoft Fabric UX and navigate to your Data Factory workspace.
+
+### Note your region
+Your workspace is going to be in a region like "daily," "dxt," "msit," or "prod".
+Do note this; you'll need this information later.
+
+### Find your workspace ID - Not "My Workspace"
+If you have selected the "My Workspace," then you will need to work pretty hard to get your workspace ID.
+The URL will include ".../groups/me/..." and that is not useful at all.
+See a little further down for the fun.
+
+If you have made or are using a different workspace, then the URL will include ".../groups/<GUID>/...".
+
+That GUID is your workspace ID.
+
+Copy that GUID to your blank text document.
+
+### Find your workspace ID for "My Workspace"
+If you are using "My Workspace," then you will need to follow these steps.
+1) In the browser, open your Data Factory Workspace.
+2) Hit F12 to open your developer pane.
+3) Select the "Network" tab.
+4) In the Filter field, enter "folder/me".
+5) Refresh the page.
+6) Select the message that appears (it may just say, "me").
+7) Select the "Response" tab for the message.
+8) In that tab, search for "externalWorkspaces".
+9) Look for the "objectId" field in that JSON block.
+10) I _think_ that's your workspace ID.
+11) Copy that into your blank text document.
+
+If there's a better way to do this, let me know!
+
+
+### Get an Access Token
+There should be a better way to do this.
+Perhaps, someday, there will be.
+
+1) When Fabric UX is showing your Data Factory Workspace, open the developer pane (e.g., F12).
+2) Click the "Console" tab in the developer pane.
+3) Next to the ">" prompt, type `powerBIAccessToken` and hit Enter.
+4) Copy the access token: Hover over the string, right-click, and select "Copy string value."
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/6435fb6c-db81-4d93-a655-9272608d12ff)
+
+5) Paste this value into your blank text document.
+
+
+## It's time to Upgrade
+Go to the folder where you left your support file, right-click on the file, and select "Copy as path".
+Copy that into your blank text document.
+
+Now, you're ready to Upgrade!
+
+1) In your PowerShell window, type
+```
+Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -
 
 
 12) Return to your text document and replace `fabricToken` option value with the access token you just copied.
