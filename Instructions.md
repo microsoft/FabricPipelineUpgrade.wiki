@@ -114,16 +114,15 @@ Now, you're ready to Upgrade!
 
 1) In your PowerShell window, type
 ```
-Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -
+Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+```
+2) If you need to include "Resolutions," (covered in the Tutorial and discussed below), then you can type
+```
+Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+```
 
-
-12) Return to your text document and replace `fabricToken` option value with the access token you just copied.
-13) Now, copy the entire contents of your text document.
-14) Return to your PowerShell terminal and paste the command line there.
-15) You can include the `-resolutionsFilename` in your command line if you wish. If you don't, then the PowerShell script will prompt you to select one. Please select the copy you created earlier, not the original one.
-16) The PowerShell script will pop up a File Explorer that allows you to select the file you would like to upgrade.
-17) Select the file you recently downloaded from ADF (`<your pipeline name>_support_live.zip`).
-18) Ta da.
+3) If your Region is `prod`, then you can omit that parameter; `prod` is the default value.
+4) Ta da.
 
 The Fabric Upgrade fails, then the PowerShell script will show you the reason.
 The "details" in the response should be helpful.
@@ -136,7 +135,7 @@ Therefore, you will need to help by making the Fabric Connection(s) yourself and
 To do this, you will need to create a `Resolutions.json` file. You can start with the example included in this project.
 
 Note that this is an array of Resolution objects, and each object must include the `type`, `key`, and `value` fields.
-The `type` will typically be `"LinkedServiceToConnection"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the **Fabric** Connection.
+The `type` will typically be `"LinkedServiceToConnectionId"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the **Fabric** Connection.
 
 ### How to get the GUID for your connection
 1) Click on the "gear" in the upper right and select "Manage connections and gateways."
@@ -155,15 +154,15 @@ The `type` will typically be `"LinkedServiceToConnection"`. The `key` is the nam
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/3be85c25-c65f-491e-a88c-7dbb787d17a5)
 
 ### Credential Connection
-If you intend to upgrade an ADF ExecutePipeline Activity, then you will need to add a "CredentialConnection" to your Resolutions.
-Use the Fabric UX to create/find a CredentialConnection:
-1) Click on the "gear" in the upper-right, and select "Manage connections and gateways".
+If you intend to upgrade an ADF ExecutePipeline Activity, then you will need to add a `"CredentialConnectionId"` to your Resolutions.
+Use the Fabric UX to create/find a Credential Connection:
+1) Click on the "gear" in the upper-right and select "Manage connections and gateways".
 2) If you don't see this menu item, then you need to click on the _other_ gear.
 3) Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/67c3f012-222f-4719-970f-c56eab8b05df)
 
-4) In the New Connection pane that appears, fill out the fields as shown, and then click the "Edit credentials" link:
+4) In the New Connection pane that appears: give your connection a name, select `Fabric Data Pipelines` as the "Connection Type", and click the "Edit credentials" link:
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/aa73ce7b-122d-4780-b9b5-50a7b8efd1b0)
 
@@ -181,14 +180,14 @@ Use the Fabric UX to create/find a CredentialConnection:
 
 ```
 {
-  "type": "CredentialConnection",
+  "type": "CredentialConnectionId",
   "key": "user",
   "value": "<GUID of your Credential Connection>"
 }
 ```
 
 
-If a Fabric Upgrade fails because the Upgrader needs one or more Resolutions, the PowerShell script will add entries to the Resolutions file. You will need to open this file and fix the TODOs by filling in the `value` in each new Resolution entry.
+If a Fabric Upgrade fails because the Upgrader needs one or more Resolutions, then you will need to open your Resolutions file, add the new Resolution entries, and try again.
 
 
 
