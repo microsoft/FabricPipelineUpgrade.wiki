@@ -130,10 +130,30 @@ The "details" in the response should be helpful.
 The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
 Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection correlates to which ADF LinkedService.
 
-To do this, you will need to create a `Resolutions.json` file. You can start with the example included in this project.
+To do this, you will need to create a `Resolutions.json` file (you can name this whatever strikes your fancy).
+
+The contents of your Resolutions.json file will look like this:
+```
+[
+   {
+      "type": "LinkedServiceToConnectionId",
+      "key": "<ADF LinkedService Name",
+      "value": "<Fabric Connection Id"
+   },
+   ...
+]
+```
 
 Note that this is an array of Resolution objects, and each object must include the `type`, `key`, and `value` fields.
 The `type` will typically be `"LinkedServiceToConnectionId"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the **Fabric** Connection.
+
+Other `type`s can appear in a Resolution item.
+1) If you are Upgrading an ADF Pipeline with an ExecutePipeline Activity, then you will need a `CredentialConnectionId` Resolution (see below).
+2) If you are Upgrading an ADF Pipeline with a Web or WebHook Activity, then you will need a `UrlHostToConnectionId` Resolution (see below).
+
+If a Fabric Upgrade fails because the Upgrader needs one or more Resolutions, then you will need to open your Resolutions file, add the new Resolution entries, and try again.
+
+The `connectionHint` property of the Alert (see below) will show you what the ADF LinkedService "does," and its `template` property will show you how your new Resolution should appear.
 
 ### How to get the GUID for your connection
 1) Click on the "gear" in the upper right and select "Manage connections and gateways."
@@ -158,11 +178,11 @@ Use the Fabric UX to create/find a Credential Connection:
 2) If you don't see this menu item, then you need to click on the _other_ gear.
 3) Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/67c3f012-222f-4719-970f-c56eab8b05df)
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d98f4967-821a-46ac-be02-758596559d0a)
 
 4) In the New Connection pane that appears: give your connection a name, select `Fabric Data Pipelines` as the "Connection Type", and click the "Edit credentials" link:
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/aa73ce7b-122d-4780-b9b5-50a7b8efd1b0)
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/375aa2c7-f3d0-486e-952e-e95d251be1f4)
 
 5) When a browser window pops up, select your account.
 6) Now the New Connection pane will look like this:
@@ -184,7 +204,32 @@ Use the Fabric UX to create/find a Credential Connection:
 }
 ```
 
-If a Fabric Upgrade fails because the Upgrader needs one or more Resolutions, then you will need to open your Resolutions file, add the new Resolution entries, and try again.
+### A Web v2 Connection
+The ADF Web and WebHook Activities directly name the URL of the web activity, but Fabric requires/allows you to use a Fabric Connection to make the URL.
 
+If you want to Upgrade an ADF Pipeline that includes a Web or WebHook Activity, then you will need to create/find a Web v2 Fabric Connection and include its GUID in your Resolutions file.
+
+To make a Web v2 Connection:
+1) Click on the "gear" in the upper-right and select "Manage connections and gateways".
+2) If you don't see this menu item, then you need to click on the _other_ gear.
+3) Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d98f4967-821a-46ac-be02-758596559d0a)
+
+4) In the New Connection pane that appears: give your connection a name, select `Web v2` as the "Connection Type", fill in the Hostname and the authorization, and click Create:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d1177124-75c6-4a6b-8676-e8cb5beac60b)
+
+
+5) The New Connection pane will be replaced by a Settings pane.
+6) Copy the Connection ID and paste that Connection GUID into the Resolution in your Resolutions file:
+
+```
+{
+  "type": "UrlHostToConnectionId",
+  "key": "<The Hostname you used when creating the Connection>",
+  "value": "<GUID of your Credential Connection>"
+}
+```
 
 
