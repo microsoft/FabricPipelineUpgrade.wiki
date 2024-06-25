@@ -36,7 +36,7 @@ Then, you will need to add a Resolution item to your Resolutions file, to tell F
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/8cb5514f-5da7-44d0-9b8e-e39d2c0da621)
 
 3) If you don't see this menu item, then you need to click on the _other_ gear.
-4) Create a new connection, if you need to do so.
+4) Create a new connection, if you need to do so. Inspect the `connectionHint` for information about the type of Connection to create, and the data source to use.
 5) Hover over your connection. Three dots will appear:
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/22c3cb28-1988-4e01-af7c-e928d8408d24)
