@@ -104,6 +104,7 @@ Perhaps, someday, there will be.
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/6435fb6c-db81-4d93-a655-9272608d12ff)
 
 5) Paste this value into your blank text document.
+6) Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat these steps.
 
 ## It's time to Upgrade
 Go to the folder where you left your support file, right-click on the file, and select "Copy as path".
@@ -124,7 +125,7 @@ Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResour
 
 The Fabric Upgrade fails, then the PowerShell script will show you the reason.
 The "details" in the response should be helpful.
-(Unless it's a Resolutions failure; then, see below).
+(If this is a Resolutions failure, then, see below).
 
 ## The Resolutions file
 The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
