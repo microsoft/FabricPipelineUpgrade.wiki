@@ -22,6 +22,8 @@ Keep the PowerShell window open; we'll be using it to perform the Upgrade.
 ## Create a simple ADF Pipeline
 In ADF Studio, create an ADF Pipeline and add a Wait Activity. You can name this Pipeline anything you'd like, but this tutorial will call it `pipeline1`.
 
+**NOTE: If your Fabric Workspace already has a Pipeline named "pipeline1", then you will need to use a different name!**
+
 This is a simple pipeline that will let us examine the steps with few complications.
 
 ## Export the simple ADF Pipeline
@@ -207,4 +209,31 @@ In your text document, collate all the information into the following form:
 Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
 ```
 
+(Oh! A quick side note. The -Token parameter is mandatory, so you might think that you can enter it when PowerShell prompts you for it. Alas, no. There is a bug in PowerShell that limits the number of characters you can enter that way, and that limit is a wee bit shorter than some Access Tokens).
+
+Now, copy your command from the text document into your PowerShell window, and hit Enter.
+
+Wait a few seconds.
+
+You should see the following response in PowerShell:
+```
+{
+    "state": "Succeeded",
+    "alerts": [],
+    "result": {
+      "exportedFabricResources": {
+        "pipeline1": {
+          "type": "DataPipeline",
+          "workspaceId": "<your Workspace ID>",
+          "id": "<The GUID of your new Pipeline>,
+          "displayName": "pipeline1",
+          "description": null
+        }
+      }
+    }
+  }
+``` 
+So, that worked, and the `exportedFabricResources` includes one DataPipeline named "pipeline1," and you can see its ID.
+
+Now, take a look at your Fabric Workspace in Fabric UX. You may need to hit refresh to get the latest list of Pipelines. That list of Pipelines (drumroll) now contains "pipeline1." If you open that Pipeline, you will see exactly what you expect.
 
