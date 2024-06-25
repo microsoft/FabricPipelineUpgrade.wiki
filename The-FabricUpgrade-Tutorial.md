@@ -244,12 +244,12 @@ This second Upgrade will introduce a few new concepts:
 
 So, let's get to it.
 
-## Create a Binary Blob Copy Pipeline.
-The FabricUpgrader does not (yet!!!) support many different kinds of Datasets, so we'll stick to Azure Blob Storage LinkedServices and Binary Datasets.
+## Create a Json Blob Copy Pipeline.
+The FabricUpgrader does not (yet!!!) support many different kinds of Datasets, so we'll stick to Azure Blob Storage LinkedServices and JSON Datasets.
 
-In ADF Studio, create a Pipeline that copies a Binary file from one folder in your Azure Blob Storage to another folder. The details _shouldn't_ matter.
+In ADF Studio, create a Pipeline that copies a Json file from one folder in your Azure Blob Storage to another folder. The details _shouldn't_ matter.
 
-This tutorial will call this Pipeline `pipeline2`, but, again, you can name it as you wish.
+This tutorial will call this Pipeline `pipeline2` and the Azure Blob Storage `BlobStore1`, but you can name them as you wish.
 
 ## Export the ADF Pipeline
 The process of exporting the ADF Pipeline remains the same.
@@ -264,5 +264,159 @@ Again, you will see a lot more stuff in the output from `Import-AdfSupportFile`.
 ## Convert your ADF Support File to a Fabric Pipeline
 Just like before, `Import-AdfSupportFile ... | ConvertTo-FabricResources`.
 
-This time, though, let's take a look at some new things that have appeared in the output.
+If you intend to be a Contributor, please read the next section. Otherwise, just jump down to the Export step, below.
 
+Let's take a look at some new things that have appeared in the output. These details won't matter much to a User of this product, but a Contributor should pay a bit of attention here.
+
+First, note that there are _two_ `exportableFabricResources`: one for a Connection, and one for a DataPipeline. We've seen a DataPipeline in the previous lesson, but there's a bit more in it than there was before.
+
+In the Connection, you should see something like this:
+```
+{
+  "resourceName": "ArmtemplateStorageLinkedService",
+  "resourceType": "Connection",
+  "resolve": [
+    {
+      "type": "LinkedServiceToConnectionId",
+      "key": "BlobStore1",
+      "targetPath": "id",
+      "hint": {
+        "linkedServiceName": "BlobStore1",
+        "connectionType": "AzureBlobStorage",
+        "datasource": "...",
+        "template": {
+          "type": "LinkedServiceToConnectionId",
+          "key": "BlobStore1",
+          "value": "<Fabric Connection ID>"
+        }
+      }
+    }
+  ],
+  "export": {
+    "id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+```
+The `resolve` step basically says, "Find a GUID from somewhere (we'll discuss this in just a minute) and stick it into the `id` field of this exportable Resource." Note that the `id` field in the `export` is just all zeros (the "empty" GUID) for now. This `resolve` step also includes the "hint" that the Export phase will generate if the Exporter cannot complete this step.
+
+If you look at the DataPipeline, you will see something similar:
+```
+"resolve": [
+  {
+    "type": "AdfResourceNameToFabricResourceId",
+    "key": "Connection:BlobStore1",
+    "targetPath": "properties.activities[0].typeProperties.source.datasetSettings.externalReferences.connection"
+  },
+  {
+    "type": "AdfResourceNameToFabricResourceId",
+    "key": "Connection:BlobStore1",
+    "targetPath": "properties.activities[0].typeProperties.sink.datasetSettings.externalReferences.connection"
+  }
+],
+```
+These steps say, "Take the Fabric Resource ID from a Connection and stick it into the Copy Activity's source and sink." If you examine the source and sink datasetSettings, you will see an empty GUID exactly at the `targetPath` for these `resolve` steps.
+
+What's going on here? Simply put, the Upgrade step cannot possibly know the Fabric Resource ID of a Connection or Pipeline until _after_ that Connection or Pipeline is created. So, the Upgrader tells the Exporter how to "finish" the exportable Resources.
+
+In order for this to work, the Exporter needs to create its resources in the right order: if A depends on B, then B needs to be created first. Guess what? These resources are in exactly that order!
+
+## Export the Fabric Pipeline (attempt 1)
+If you need to refresh your Access Token do so now.
+
+Then, do the same steps that you performed in the previous lesson.
+
+Oh. That didn't work! This time, the `Import | Convert | Export` command returned:
+```
+{
+    "state": "Failed",
+    "alerts": [
+      {
+        "severity": "RequiresUserAction",
+        "details": "Please use the hint and template to create/find a new connection and add its ID to your resolutions.",
+        "connectionHint": {
+          "linkedServiceName": "BlobStore1",
+          "connectionType": "AzureBlobStorage",
+          "datasource": "...",
+          "template": {
+            "type": "LinkedServiceToConnectionId",
+            "key": "BlobStore1",
+            "value": "<Fabric Connection ID>"
+          }
+        }
+      }
+    ],
+    "resolutions": [],
+    "result": {}
+  }
+```
+(If you read the end of the last step, you may recognize that `connectionHint`).
+
+From the error message, we need to "add [a connection's] ID to your resolutions." Whatever that means.
+
+## What went wrong?
+The FabricUpgrader does not know how to create Fabric Connections. You, dear user, must help the FabricUpgrader, by manually constructing a Fabric Connection, and then telling FabricUpgrader when to use this Connection.
+
+First, you need a Resolutions file. You can name this whatever you want, but this tutorial will call it "Resolutions.json." You can also put this file wherever you want, but this tutorial will just put it at the top of the "D:" drive.
+
+To add your missing Resolution, see https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-a-Connection-to-the-Resolutions-File for instructions.
+
+When you've finished, your Resolutions file should contain something like this (your `value` will almost certainly be different):
+```
+[
+   {
+      "type": "LinkedServiceToConnectionId",
+      "key": "BlobStore1",
+      "value": "fce6a58f-c151-487f-9612-b908039e7eea"
+   }
+]
+```
+While you're here, why not add a comment to your Resolution, like this?
+```
+[
+   {
+      "comment": ""Resolve the ADF 'BlobStore1' LinkedService to the Fabric 'myblob' Connection",
+      "type": "LinkedServiceToConnectionId",
+      "key": "BlobStore1",
+      "value": "fce6a58f-c151-487f-9612-b908039e7eea"
+   }
+]
+```
+
+## The Import-FabricResolutions cmdlet
+You can directly import this Resolutions file, just to see what it does.
+
+In your PowerShell window, type:
+```
+Import-FabricResolutions -rf "D:\Resolutions.json"
+```
+and hit Enter.
+
+You should see:
+```
+{
+  "state": "Succeeded",
+  "alerts": [],
+  "result": {},
+  "resolutions": [
+    {
+      "type": "LinkedServiceToConnectionId",
+      "key": "AzureBlobStorage1",
+      "value": "5363f9fe-a58e-4a23-a5a3-c14755571be3"
+    }
+  ]
+}
+```
+which is, once again, an Upgrade Progress object, with the `resolutions` field populated.
+
+You may run the `Import-FabricResolutions` cmdlet any time in the command chain before you run the `Export-FabricResources` cmdlet, and the `resolutions` will be carried along to later stages.
+
+## Export the Fabric Pipeline (this one will work)
+If you need to refresh your Access Token do so now.
+
+If you are keeping your command in a text document, update it by inserting an `Import-FabricResolutions` step between `Convert` and `Export`:
+```
+Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+```
+Run this command in your PowerShell window.
+
+This time, it works!
