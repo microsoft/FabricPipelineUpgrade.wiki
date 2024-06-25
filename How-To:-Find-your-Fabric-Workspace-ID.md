@@ -1,6 +1,7 @@
 You will need your Fabric Workspace ID in order to Upgrade a Pipeline.
 
 If you have selected the "My Workspace" workspace, then you will need to work pretty hard to get your workspace ID.
+
 See a little further down for the fun.
 
 # Find your workspace ID - Not "My Workspace"
@@ -9,7 +10,7 @@ See a little further down for the fun.
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/38b9fb7e-8547-43ae-ba6a-20a2b4e4780a)
 
-3) If you have made or are using a Fabric Workspace that is _not_ "My Workspace", then the URL will include ".../groups/{GUID}/...".
+3) If you have made or are using a Fabric Workspace that is _not_ "My Workspace", then the URL will include `.../groups/{GUID}/...`.
 4) That GUID is your workspace ID.
 
 # Find your workspace ID for "My Workspace"
