@@ -1,5 +1,5 @@
 The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
-Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection correlates to which ADF LinkedService.
+Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection it should use to replace which ADF LinkedService.
 
 To do this, you will need to create a `Resolutions.json` file (you can name this whatever strikes your fancy).
 
