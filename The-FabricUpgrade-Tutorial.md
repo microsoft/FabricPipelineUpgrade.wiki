@@ -194,7 +194,7 @@ See [How To: Get a Fabric Access Token](https://github.com/microsoft/FabricUpgra
 
 Paste this Access Token value into your text document.
 
-**Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat these steps.**
+**Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat this step.**
 
 (You will know that your Access Token has expired because the response from `Export-FabricResources` will tell you!)
 
