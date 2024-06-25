@@ -70,3 +70,65 @@ Copy that template (not the word "template;" just everything after it in the bra
    }
 ]
 ```
+# Credential Connection
+If you intend to upgrade an ADF ExecutePipeline Activity, then you will need to add a `"CredentialConnectionId"` to your Resolutions.
+Use the Fabric UX to create/find a Credential Connection:
+1) Click on the "gear" in the upper-right and select "Manage connections and gateways".
+2) If you don't see this menu item, then you need to click on the _other_ gear.
+3) Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d98f4967-821a-46ac-be02-758596559d0a)
+
+4) In the New Connection pane that appears: give your connection a name, select `Fabric Data Pipelines` as the "Connection Type", and click the "Edit credentials" link:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/375aa2c7-f3d0-486e-952e-e95d251be1f4)
+
+5) When a browser window pops up, select your account.
+6) Now the New Connection pane will look like this:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/f87dfa8d-b9ca-4410-8dfd-cb431ce8c2ca)
+
+7) Click "Create".
+8) The New Connection pane will be replaced by a Settings pane. Copy the Connection ID:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/7e358815-9ef3-4997-bc90-6e074e5293a4)
+
+9) Paste that Connection GUID into the Resolution in your Resolutions file:
+
+```
+{
+  "type": "CredentialConnectionId",
+  "key": "user",
+  "value": "<GUID of your Credential Connection>"
+}
+```
+
+# A Web v2 Connection
+The ADF Web and WebHook Activities include the full URL in the Activity, but Fabric requires (allows!) you to use a Fabric Connection and a relative URL.
+
+If you want to Upgrade an ADF Pipeline that includes a Web or WebHook Activity, then you will need to create/find a Web v2 Fabric Connection and include its GUID in your Resolutions file.
+
+Note that the Upgrader currently supports only replacing the Host Name with a Connection ID, so "https://contoso.com/admin/organize" will become a Connection to "https://contoso.com" and a relative URL of "/admin/organize". It really might be quite useful to create a Connection that specifies "https://contoso.com/admin" and use that Connection. Consider contributing exactly such an improvement!
+
+To make a Web v2 Connection:
+1) Click on the "gear" in the upper-right and select "Manage connections and gateways".
+2) If you don't see this menu item, then you need to click on the _other_ gear.
+3) Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d98f4967-821a-46ac-be02-758596559d0a)
+
+4) In the New Connection pane that appears, give your connection a name, select `Web v2` as the "Connection Type", fill in the Hostname and the authorization, and click Create:
+
+![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d1177124-75c6-4a6b-8676-e8cb5beac60b)
+
+5) The New Connection pane will be replaced by a Settings pane.
+6) Copy the Connection ID and paste that Connection GUID into the Resolution in your Resolutions file:
+
+```
+{
+  "type": "UrlHostToConnectionId",
+  "key": "<The Hostname you used when creating the Connection>",
+  "value": "<GUID of your Credential Connection>"
+}
+```
+
