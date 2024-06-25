@@ -120,10 +120,8 @@ Hit the up-arrow until you get back to the `Import-AdfSupportFile` command that 
 
 Now, append to that string the `ConvertTo-FabricResources` command, so that your command looks like this (don't forget the `|` to chain these commands):
 ```
-Import-AdfSupportFile -sf "<downloads>\pipeline1_support_live.zip" | ConvertTo-FabricResources
+Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources
 ```
-(I don't know where your support file is, so I can't tell you _exactly_ what that path looks like).
-
 and hit Enter.
 
 Now, you will see something like this:
