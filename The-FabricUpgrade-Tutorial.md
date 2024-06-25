@@ -85,3 +85,81 @@ The third element is a `result`. The contents of `result` will differ, but it wi
 
 The fourth element is `resolutions`. We'll get to that later...
 
+# Let's make an Alert!
+While we're here, we can see what an Alert looks like.
+
+In your PowerShell window, type:
+```
+Import-AdfSupportFile -sf "C:\NoSuch.zip"
+```
+and hit Enter.
+
+Now, you should see:
+```
+{
+  "state": "Failed",
+  "alerts": [
+    {
+      "severity": "Permanent",
+      "details": "Failed to load Support File 'C:\\NoSuch.zip'."
+    }
+  ],
+  "result": {},
+  "resolutions": []
+}
+```
+whose meaning should be _pretty_ _obvious_.
+
+# Convert your ADF Pipeline to a Fabric Pipeline
+Anyway, back to business.
+
+Hit the up-arrow until you get back to the `Import-AdfSupportFile` command that worked.
+
+Now, append to that string the `ConvertTo-FabricResources` command, so that your command looks like this:
+```
+Import-AdfSupportFile -sf "<downloads>\pipeline1_support_live.zip" | ConvertTo-FabricResources
+```
+(I don't know where your support file is, so I can't tell you _exactly_ what that path looks like).
+
+and hit Enter.
+
+Now, you will see something like this:
+```
+{
+  "state": "Succeeded",
+  "alerts": [],
+  "result": {
+    "exportableFabricResources": [
+      {
+        "resourceType": "DataPipeline",
+        "resourceName": "pipeline1",
+        "resolve": [],
+        "export": {
+          "name": "pipeline1",
+          "properties": {
+            "activities": [
+              {
+                "name": "Wait1",
+                "type": "Wait",
+                "dependsOn": [],
+                "userProperties": [],
+                "description": null,
+                "typeProperties": {
+                  "waitTimeInSeconds": 1
+                }
+              }
+            ]
+          },
+          "annotations": []
+        }
+      }
+    ]
+  },
+  "resolutions": []
+}
+```
+Note that this still produces the standard Upgrade Progress, but this time, the `result` field contains `exportableFabricResources`. Which makes sense: we are about to export these Fabric Resources!
+
+We'll poke at the `resolve` field later, but, for now, you can see that the `export` field contains a nice Fabric Pipeline with a Wait activity. If you make by hand a Fabric Pipeline with a Wait Activity, this is exactly how its JSON would appear.
+
+# Export the Fabric Pipeline
