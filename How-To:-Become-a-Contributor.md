@@ -2,7 +2,11 @@ So, you would like to contribute to the FabricUpgrader. Good for you, hero prota
 
 
 # Joining the team
-TODO
+Send an email to adfupgrader@microsoft.com and request to become a Contributor.
+
+Clone this repository: `git clone https://github.com/microsoft/FabricUpgrade.git`
+
+Open in Visual Studio 2022 the file at `<repo>\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule.sln`
 
 # Contributing code
 Read through https://github.com/microsoft/FabricUpgrade/wiki/Design-overview-for-Contributors
@@ -10,4 +14,9 @@ Read through https://github.com/microsoft/FabricUpgrade/wiki/Design-overview-for
 TODO
 
 # Publishing the FabricUpgrade PowerShell Module
-TODO
+Send an email to adfupgrader@microsoft.com to request an official build and publish.
+
+Such requests will be subject to a bit of scrutiny at first.
+
+We need an ADO pipeline to build this module. Consider contributing such a thing, if you know how to do this!
+We need an ADO pipeline to sign and publish this module. Consider contributing such a thing, if you know how to do this!
