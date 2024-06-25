@@ -113,7 +113,7 @@ Now, you should see:
 ```
 whose meaning should be _pretty_ _obvious_.
 
-## Convert your ADF Pipeline to a Fabric Pipeline
+## Convert your ADF Support File to a Fabric Pipeline
 Anyway, back to business.
 
 Hit the up-arrow until you get back to the `Import-AdfSupportFile` command that worked.
@@ -236,4 +236,33 @@ You should see the following response in PowerShell:
 So, that worked, and the `exportedFabricResources` includes one DataPipeline named "pipeline1," and you can see its ID.
 
 Now, take a look at your Fabric Workspace in Fabric UX. You may need to hit refresh to get the latest list of Pipelines. That list of Pipelines (drumroll) now contains "pipeline1." If you open that Pipeline, you will see exactly what you expect.
+
+# Your second Upgrade: Let's copy some data!
+This second Upgrade will introduce a few new concepts:
+1) Datasets and LinkedServices
+2) Resolutions
+
+So, let's get to it.
+
+## Create a Binary Blob Copy Pipeline.
+The FabricUpgrader does not (yet!!!) support many different kinds of Datasets, so we'll stick to Azure Blob Storage LinkedServices and Binary Datasets.
+
+In ADF Studio, create a Pipeline that copies a Binary file from one folder in your Azure Blob Storage to another folder. The details _shouldn't_ matter.
+
+This tutorial will call this Pipeline `pipeline2`, but, again, you can name it as you wish.
+
+## Export the ADF Pipeline
+The process of exporting the ADF Pipeline remains the same.
+
+This time, though, if you look in the ZIP file, you will see some Datasets and some LinkedServices.
+
+## Import the ADF Support File
+The process of importing the ADF Support File into FabricUpgrader remains the same.
+
+Again, you will see a lot more stuff in the output from `Import-AdfSupportFile`.
+
+## Convert your ADF Support File to a Fabric Pipeline
+Just like before, `Import-AdfSupportFile ... | ConvertTo-FabricResources`.
+
+This time, though, let's take a look at some new things that have appeared in the output.
 
