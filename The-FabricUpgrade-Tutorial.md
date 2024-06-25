@@ -196,6 +196,7 @@ Paste this Access Token value into your text document.
 
 **Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat these steps.**
 
+(You will know that your Access Token has expired because the response from `Export-FabricResources` will tell you!)
 
 ## Export the Fabric Pipeline
 I recommend that you use that text document to hold your PowerShell command. That way, you can just copy and paste whenever you need to.
