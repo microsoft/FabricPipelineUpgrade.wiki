@@ -3,7 +3,7 @@ If an Activity does not exist in Fabric, then the Fabric Upgrader does not suppo
 
 Global Configuration/Parameters are not supported.
 
-`pipeline().Pipeline` is not a supported pipeline property.
+`pipeline().Pipeline` is not (yet) a supported pipeline property.
 
 # Supported Datasets
 ## Currently supported
@@ -19,7 +19,7 @@ CopyActivity for the supported Datasets
 
 ExecutePipeline (is converted to the Fabric InvokePipeline Activity)
 
-If
+IfCondition
 
 Wait
 
