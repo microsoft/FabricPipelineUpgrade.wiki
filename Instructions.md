@@ -1,12 +1,12 @@
 # How to upgrade an ADF Pipeline
 ## Check out the Tutorial!
-If this is your first Upgrade, do consider enjoying the Tutorial: https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial.
+If this is your first Upgrade, do consider enjoying the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial).
 
 ## Prepare your environment
-See https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-to-Upgrade
+See [Prepare your environment to Upgrade](https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-to-Upgrade).
 
 ## Export the pipeline from ADF
-See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio
+See [How To: Export a Pipeline from ADF Studio](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio).
 
 ## Collect useful information from your Fabric workspace
 You're going to need to collect a bunch of random gibberish for use later, so open a blank text document.
@@ -21,12 +21,12 @@ Do make a note this region; you'll need this information later.
 If you don't know what this means, then your region is `prod`. Since `prod` is the default value, you _won't_ need this information later ;).
 
 ### Find your workspace ID
-See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Find-your-Fabric-Workspace-ID
+See [How To: Find your Fabric Workspace ID](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Find-your-Fabric-Workspace-ID).
 
 Paste your Fabric Workspace ID into your blank text document.
 
 ### Get an Access Token
-See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token
+See [How To: Get a Fabric Access Token](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token).
 
 Paste this Access Token value into your blank text document.
 
@@ -54,4 +54,4 @@ The "details" in the response should be helpful.
 (If this is a Resolutions failure, then, see below).
 
 ## The Resolutions file
-See https://github.com/microsoft/FabricUpgrade/wiki/How-To%3A-Add-a-Connection-to-the-Resolutions-File.
+See [How To: Add a Connection to the Resolutions File](https://github.com/microsoft/FabricUpgrade/wiki/How-To%3A-Add-a-Connection-to-the-Resolutions-File).
