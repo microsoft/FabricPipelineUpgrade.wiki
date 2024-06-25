@@ -20,4 +20,5 @@ Send an email to adfupgrader@microsoft.com to request an official build and publ
 Such requests will be subject to a bit of scrutiny at first.
 
 We need an ADO pipeline to build this module. Consider contributing such a thing, if you know how to do this!
+
 We need an ADO pipeline to sign and publish this module. Consider contributing such a thing, if you know how to do this!
