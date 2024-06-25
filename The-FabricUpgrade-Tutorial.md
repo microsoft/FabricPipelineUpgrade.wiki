@@ -273,7 +273,7 @@ First, note that there are _two_ `exportableFabricResources`: one for a Connecti
 In the Connection, you should see something like this:
 ```
 {
-  "resourceName": "ArmtemplateStorageLinkedService",
+  "resourceName": "BlobStore1",
   "resourceType": "Connection",
   "resolve": [
     {
@@ -321,9 +321,9 @@ What's going on here? Simply put, the Upgrade step cannot possibly know the Fabr
 In order for this to work, the Exporter needs to create its resources in the right order: if A depends on B, then B needs to be created first. Guess what? These resources are in exactly that order!
 
 ## Export the Fabric Pipeline (attempt 1)
-If you need to refresh your Access Token do so now.
+If you need to refresh your Access Token, do so now.
 
-Then, do the same steps that you performed in the previous lesson.
+Do the same steps that you performed in the previous lesson.
 
 Oh. That didn't work! This time, the `Import | Convert | Export` command returned:
 ```
@@ -351,12 +351,12 @@ Oh. That didn't work! This time, the `Import | Convert | Export` command returne
 ```
 (If you read the end of the last step, you may recognize that `connectionHint`).
 
-From the error message, we need to "add [a connection's] ID to your resolutions." Whatever that means.
+From the error message, we need to "add [a connection's] ID to your resolutions." Whatever that means. (Don't worry; I'll tell you what it means).
 
 ## What went wrong?
 The FabricUpgrader does not know how to create Fabric Connections. You, dear user, must help the FabricUpgrader by manually constructing a Fabric Connection and then telling FabricUpgrader when to use this Connection.
 
-First you need a Resolutions file. You can name this whatever you want, but this tutorial will call it "Resolutions.json." You can also put this file wherever you want, but this tutorial will just put it at the top of the "D:" drive. Initialize this file by setting its contents to:
+First you need a Resolutions file. You can name this whatever you want, but this tutorial will call it "D:\Resolutions.json." Initialize this file by setting its contents to:
 ```
 [
 ]
@@ -378,7 +378,7 @@ While you're here, why not add a comment to your Resolution, like this?
 ```
 [
    {
-      "comment": ""Resolve the ADF 'BlobStore1' LinkedService to the Fabric 'myblob' Connection",
+      "comment": "Resolve the ADF 'BlobStore1' LinkedService to the Fabric 'myblob' Connection",
       "type": "LinkedServiceToConnectionId",
       "key": "BlobStore1",
       "value": "fce6a58f-c151-487f-9612-b908039e7eea"
@@ -404,7 +404,7 @@ You should see:
   "resolutions": [
     {
       "type": "LinkedServiceToConnectionId",
-      "key": "AzureBlobStorage1",
+      "key": "BlobStore1",
       "value": "fce6a58f-c151-487f-9612-b908039e7eea"
     }
   ]
@@ -415,12 +415,12 @@ which is, once again, an Upgrade Progress object. This one has the `resolutions`
 You may run the `Import-FabricResolutions` cmdlet any time in the command chain _before_ you run the `Export-FabricResources` cmdlet, and the `resolutions` will be carried along to later stages.
 
 ## Export the Fabric Pipeline (this one will work)
-If you need to refresh your Access Token do so now.
-
 If you are keeping your command in a text document, update it by inserting an `Import-FabricResolutions` step between `Convert` and `Export`:
 ```
 Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
 ```
+If you need to refresh your Access Token, do so now.
+
 Run this command in your PowerShell window.
 
 This time, it works!
