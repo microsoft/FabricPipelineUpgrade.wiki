@@ -3,6 +3,7 @@ So, you would like to contribute to the FabricUpgrader. Good for you, hero prota
 
 # Joining the team
 Send an email to adfupgrader@microsoft.com and request to become a Contributor.
+Include your github username.
 
 Clone this repository: `git clone https://github.com/microsoft/FabricUpgrade.git`
 
