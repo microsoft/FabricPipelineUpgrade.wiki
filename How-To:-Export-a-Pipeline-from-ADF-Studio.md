@@ -1,4 +1,5 @@
-# Export the pipeline from ADF
+ADF Studio provides a wonderful tool that allows you to download a Pipeline and all of its prerequisites in a single ZIP file.
+
 1) Open ADF Studio and navigate to your ADF Workspace.
 2) Select the pipeline you wish to upgrade.
 3) Hover over the name of the pipeline in the left pane.
