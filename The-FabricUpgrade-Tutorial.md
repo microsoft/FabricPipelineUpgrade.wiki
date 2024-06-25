@@ -7,7 +7,7 @@ In this Tutorial, you will learn:
 4) how to interpret and handle any Alerts.
 
 # Prerequisites
-Before you begin, you will need some workspaces. This document does _not_ cover these processes.
+Before you begin, you will need some workspaces. This document does _not_ describe how to make or find these workspaces.
 
 You will need an ADF Workspace, and you will need to "navigate" to that Workspace in ADF Studio.
 
