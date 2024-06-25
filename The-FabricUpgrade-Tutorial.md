@@ -18,12 +18,13 @@ See https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-t
 
 Keep the PowerShell window open; we'll be using it to perform the Upgrade.
 
-# Create a simple ADF Pipeline
+# Your first Upgrade
+## Create a simple ADF Pipeline
 In ADF Studio, create an ADF Pipeline and add a Wait Activity. You can name this Pipeline anything you'd like, but this tutorial will call it `pipeline1`.
 
 This is a simple pipeline that will let us examine the steps with few complications.
 
-# Export the simple ADF Pipeline
+## Export the simple ADF Pipeline
 See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio
 
 When you're done, you should have a file in your Downloads folder named "pipeline1_support_live.zip".
@@ -32,7 +33,7 @@ You can open this ZIP file and see what's inside: there are a few support files,
 
 Right-click on pipeline1_support_live.zip and select "Copy as path."
 
-# Import the simple ADF Pipeline
+## Import the simple ADF Pipeline
 In the PowerShell window, type
 ```
 Import-AdfSupportFile -sf <Ctrl-V to paste the path to your support file>
@@ -85,7 +86,7 @@ The third element is a `result`. The contents of `result` will differ, but it wi
 
 The fourth element is `resolutions`. We'll get to that later...
 
-# Let's make an Alert!
+## Side Quest: Let's make an Alert!
 While we're here, we can see what an Alert looks like.
 
 In your PowerShell window, type:
@@ -115,7 +116,7 @@ Anyway, back to business.
 
 Hit the up-arrow until you get back to the `Import-AdfSupportFile` command that worked.
 
-Now, append to that string the `ConvertTo-FabricResources` command, so that your command looks like this:
+Now, append to that string the `ConvertTo-FabricResources` command, so that your command looks like this (don't forget the `|` to chain these commands):
 ```
 Import-AdfSupportFile -sf "<downloads>\pipeline1_support_live.zip" | ConvertTo-FabricResources
 ```
@@ -160,6 +161,50 @@ Now, you will see something like this:
 ```
 Note that this still produces the standard Upgrade Progress, but this time, the `result` field contains `exportableFabricResources`. Which makes sense: we are about to export these Fabric Resources!
 
-We'll poke at the `resolve` field later, but, for now, you can see that the `export` field contains a nice Fabric Pipeline with a Wait activity. If you make by hand a Fabric Pipeline with a Wait Activity, this is exactly how its JSON would appear.
+We'll talk about the `resolve` field later, but, for now, you can see that the `export` field contains a nice Fabric Pipeline with a Wait activity. If you make by hand a Fabric Pipeline with a Wait Activity, this is exactly how its JSON would appear.
 
-# Export the Fabric Pipeline
+Two things to note:
+1) If you stop here, you effectively have run a "What-If:" This is what the Upgrade process would make.
+2) If you intend to be a Contributor, you can compare this output with the JSON for a manually constructed Fabric Pipeline to see if you're on the right track.
+
+## Collect useful information from your Fabric workspace
+Before we can actually export our Fabric Pipeline, we need to collect some useful information about our Fabric Workspace.
+There's no easy way to do this, but it's not _too_ horrible.
+
+You're going to need to collect a bunch of random gibberish for use later, so open a blank text document.
+You'll be copying some information from your workspace into this document.
+
+Open Microsoft Fabric UX and navigate to your Data Factory Workspace.
+
+### Note your region
+Your workspace is in a **region** like `daily`, `dxt`, `msit`, or `prod`.
+Do make a note this region; you'll need this information later.
+
+If you don't know what this means, then your region is `prod`. Since `prod` is the default value, you _won't_ need this information later ;).
+
+### Find your workspace ID
+See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Find-your-Fabric-Workspace-ID
+
+Paste your Fabric Workspace ID into your text document.
+
+**Note that this won't change, so you don't need to do it again.**
+
+### Get an Access Token
+See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token
+
+Paste this Access Token value into your text document.
+
+**Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat these steps.**
+
+
+## Export the Fabric Pipeline
+I recommend that you use that text document to hold your PowerShell command. That way, you can just copy and paste whenever you need to.
+
+Also, you can easily update the Access Token in this text document anytime you need a new one.
+
+In your text document, collate all the information into the following form:
+```
+Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+```
+
+
