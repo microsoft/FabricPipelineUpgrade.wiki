@@ -420,6 +420,8 @@ Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResour
 ```
 If you need to refresh your Access Token, do so now.
 
+As mentioned earlier, you can insert the `Import-FabricResolutions` step anywhere in this chain before the `Export-FabricResources` step; the Resolutions are passed through all later steps (assuming those later steps work).
+
 Run this command in your PowerShell window.
 
 This time, it works!
