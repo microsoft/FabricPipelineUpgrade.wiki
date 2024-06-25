@@ -14,7 +14,7 @@ You will need an ADF Workspace, and you will need to "navigate" to that Workspac
 You will need a Fabric Workspace, and you will need to "navigate" to that Workspace in Fabric UX.
 
 # Prepare to Upgrade
-See https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-to-Upgrade.
+See [Preparing your environment to Upgrade](https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-to-Upgrade).
 
 Keep the PowerShell window open; we'll be using it to perform the Upgrade.
 
@@ -27,7 +27,7 @@ In ADF Studio, create an ADF Pipeline and add a Wait Activity. You can name this
 This is a simple pipeline that will let us examine the steps with few complications.
 
 ## Export the simple ADF Pipeline
-See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio
+See [How To: Export a Pipeline from ADF Studio](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio).
 
 When you're done, you should have a file in your Downloads folder named "pipeline1_support_live.zip".
 
@@ -183,14 +183,14 @@ Do make a note this region; you'll need this information later.
 If you don't know what this means, then your region is `prod`. Since `prod` is the default value, you _won't_ need this information later ;).
 
 ### Find your workspace ID
-See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Find-your-Fabric-Workspace-ID
+See [How To: Find your Fabric Workspace ID](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Find-your-Fabric-Workspace-ID).
 
 Paste your Fabric Workspace ID into your text document.
 
 **Note that, as long as you are using this Fabric Workspace, its ID won't change, so you don't need to do this again.**
 
 ### Get an Access Token
-See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token
+See [How To: Get a Fabric Access Token](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token).
 
 Paste this Access Token value into your text document.
 
@@ -361,7 +361,7 @@ First you need a Resolutions file. You can name this whatever you want, but this
 ]
 ```
 
-To add your missing Resolution, see https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-a-Connection-to-the-Resolutions-File for instructions.
+To add your missing Resolution, see [How To: Add a Connection to the Resolutions File](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-a-Connection-to-the-Resolutions-File) for instructions.
 
 When you've finished, your Resolutions file should contain something like this (your `value` will almost certainly be different):
 ```
