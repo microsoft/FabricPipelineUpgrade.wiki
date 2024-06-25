@@ -1,3 +1,27 @@
+The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
+Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection correlates to which ADF LinkedService.
+
+To do this, you will need to create a `Resolutions.json` file (you can name this whatever strikes your fancy).
+
+The contents of your Resolutions.json file will look like this:
+```
+[
+   {
+      "type": "LinkedServiceToConnectionId",
+      "key": "<ADF LinkedService Name>",
+      "value": "<Fabric Connection Id>"
+   },
+   ...
+]
+```
+
+Note that this is an array of Resolution objects, and each object must include the `type`, `key`, and `value` fields.
+The `type` will typically be `"LinkedServiceToConnectionId"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the **Fabric** Connection.
+
+Other `type`s can appear in a Resolution item.
+1) If you are Upgrading an ADF Pipeline with an ExecutePipeline Activity, then you will need a `CredentialConnectionId` Resolution (see below).
+2) If you are Upgrading an ADF Pipeline with a Web or WebHook Activity, then you will need a `UrlHostToConnectionId` Resolution (see below).
+
 If you have a Fabric Connection, and you would like to use that in an Upgraded Pipeline, then you will need to add that Connection's ID to the Resolutions file for the Upgrader.
 
 You _probably_ wound up here because an Alert told you to add a Resolution. Luckily for you, that same Alert told you what kind of Connection to make, and even provided to you a "template" for adding a new Resolution to your Resolutions file.
@@ -27,7 +51,7 @@ You _probably_ wound up here because an Alert told you to add a Resolution. Luck
 
 First, you will need to get the Fabric Connection ID.
 
-Then, you will need to add a Resolution item to your Resolutions file, to tell FabricUpgrade which LinkedService should map to this Connection.
+Then, you will need to add a Resolution item to your Resolutions file, to tell FabricUpgrade Connection to use when replacing which LinkedService.
 
 # Get the GUID for your connection
 1) Open your Data Factory Workspace in Fabric UX.
