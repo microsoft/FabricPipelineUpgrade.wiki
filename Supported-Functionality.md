@@ -5,7 +5,7 @@ Global Configuration/Parameters are not supported.
 
 `pipeline().Pipeline` is not (yet) a supported pipeline property.
 
-# Supported Datasets
+# Supported Datasets and LinkedServices
 ## Currently supported
 
 Blob - JSON and Binary formats.
