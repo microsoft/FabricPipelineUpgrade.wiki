@@ -354,9 +354,13 @@ Oh. That didn't work! This time, the `Import | Convert | Export` command returne
 From the error message, we need to "add [a connection's] ID to your resolutions." Whatever that means.
 
 ## What went wrong?
-The FabricUpgrader does not know how to create Fabric Connections. You, dear user, must help the FabricUpgrader, by manually constructing a Fabric Connection, and then telling FabricUpgrader when to use this Connection.
+The FabricUpgrader does not know how to create Fabric Connections. You, dear user, must help the FabricUpgrader by manually constructing a Fabric Connection and then telling FabricUpgrader when to use this Connection.
 
-First, you need a Resolutions file. You can name this whatever you want, but this tutorial will call it "Resolutions.json." You can also put this file wherever you want, but this tutorial will just put it at the top of the "D:" drive.
+First you need a Resolutions file. You can name this whatever you want, but this tutorial will call it "Resolutions.json." You can also put this file wherever you want, but this tutorial will just put it at the top of the "D:" drive. Initialize this file by setting its contents to:
+```
+[
+]
+```
 
 To add your missing Resolution, see https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-a-Connection-to-the-Resolutions-File for instructions.
 
@@ -401,14 +405,14 @@ You should see:
     {
       "type": "LinkedServiceToConnectionId",
       "key": "AzureBlobStorage1",
-      "value": "5363f9fe-a58e-4a23-a5a3-c14755571be3"
+      "value": "fce6a58f-c151-487f-9612-b908039e7eea"
     }
   ]
 }
 ```
-which is, once again, an Upgrade Progress object, with the `resolutions` field populated.
+which is, once again, an Upgrade Progress object. This one has the `resolutions` field populated.
 
-You may run the `Import-FabricResolutions` cmdlet any time in the command chain before you run the `Export-FabricResources` cmdlet, and the `resolutions` will be carried along to later stages.
+You may run the `Import-FabricResolutions` cmdlet any time in the command chain _before_ you run the `Export-FabricResources` cmdlet, and the `resolutions` will be carried along to later stages.
 
 ## Export the Fabric Pipeline (this one will work)
 If you need to refresh your Access Token do so now.
