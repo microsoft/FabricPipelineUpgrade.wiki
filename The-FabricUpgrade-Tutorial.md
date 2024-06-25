@@ -189,7 +189,7 @@ See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Find-your-Fabric-Wor
 
 Paste your Fabric Workspace ID into your text document.
 
-**Note that this won't change, so you don't need to do it again.**
+**Note that, as long as you are using this Fabric Workspace, its ID won't change, so you don't need to do this again.**
 
 ### Get an Access Token
 See https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token
