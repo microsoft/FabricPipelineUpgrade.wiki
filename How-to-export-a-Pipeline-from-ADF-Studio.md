@@ -1,5 +1,5 @@
 # Export the pipeline from ADF
-1) Open ADF Studio.
+1) Open ADF Studio and navigate to your ADF Workspace.
 2) Select the pipeline you wish to upgrade.
 3) Hover over the name of the pipeline in the left pane.
 
