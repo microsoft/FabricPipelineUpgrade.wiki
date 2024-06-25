@@ -113,7 +113,7 @@ Now, you should see:
 ```
 whose meaning should be _pretty_ _obvious_.
 
-# Convert your ADF Pipeline to a Fabric Pipeline
+## Convert your ADF Pipeline to a Fabric Pipeline
 Anyway, back to business.
 
 Hit the up-arrow until you get back to the `Import-AdfSupportFile` command that worked.
