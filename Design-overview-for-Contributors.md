@@ -2,6 +2,8 @@ This document is intended to provide a high-level design overview for Contributo
 
 The real design document is, of course, the code itself; this document should help you get started.
 
+Some parts of this document will make a _lot_ more sense after you have completed the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), so please do that!
+
 # The General Structure
 
 ## The FabricUpgradeProgress
