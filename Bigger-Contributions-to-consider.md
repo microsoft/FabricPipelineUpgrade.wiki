@@ -1,3 +1,5 @@
+Sure, you _could_ just [add Upgraders](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-an-Upgrader), but maybe you want to do something more glorious.
+
 Here's a TODO list of things that would be pretty nice to have.
 
 We need an official ADO build pipeline.
@@ -6,7 +8,7 @@ We need an official ADO pipeline to sign and publish the FabricUpgrade PowerShel
 
 Currently, the code does not reuse its HttpClient nor HttpClientHandler. Best practices says we should.
 
-The current method of acquiring a Fabric Access Token is terrible. We probably should NOT add that to this module. We should make a separate Microsoft.FabricManagment PowerShell module that provides functionality like the MicrosoftPowerBIMgmt PowerShell module.
+The current method of acquiring a Fabric Access Token is terrible. We probably should NOT add that to this module. We should make a separate Microsoft.FabricManagement PowerShell module that provides functionality like the MicrosoftPowerBIMgmt PowerShell module.
 
 The code that parses a LogicApps Workflow Expression is ad-hoc. It would be great to build a "real" parser here that was closer to the one used in LogicApps itself.
 
