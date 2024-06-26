@@ -45,6 +45,7 @@ There are only a few things that a LinkedService Upgrader needs to do:
 1) Validate that it does not contain an Expression in certain parts of its connectionString.
 2) Build a connectionHint that the Export stage will return to the user if the user has not added a Resolution for this LinkedService.
 
+The template file shows some examples of both.
 Note that if a Dataset uses a property from the connectionString, then it might be okay for that connectionString property to be an Expression.
 
 # Adding a Dataset Upgrader
