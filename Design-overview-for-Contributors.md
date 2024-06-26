@@ -108,7 +108,38 @@ When the PipelineExporter sees this ResolveStep, it asks the ExportMachine to "r
 ## Exporting a Connection
 Since we're talking about Export now, we may as well be complete, and discuss this.
 
-You may have noticed earlier that we don't export a Connection, we "export" a Connection. Those air-quotes are there because we don't actually create a Connection in the FabricUpgrader. Instead, the user manually creates a Connection, and tells the FabricUpgrader its Connection ID. The FabricUpgrader uses this to _pretend_ to create a Connection.
+You may have noticed earlier that we don't export a Connection, we "export" a Connection. Those air-quotes are there because the FabricUpgrader does not actually create a Connection. Instead, the user manually creates a Connection, and tells the FabricUpgrader the Connection's ID. The FabricUpgrader uses this to _pretend_ to create a Connection.
 
 In the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), you saw how the user did this: the user sent a list of Resolutions to the FabricUpgrader, each of which said, "For this LinkedService, pretend to create a Connection and pretend you got back this GUID."
+
+The ConnectionExporter asks the ExportMachine to resolve
+```
+{
+   "type": "LinkedServiceToConnectionId",
+   "key": "BlobStore1",
+   "targetPath": "id"
+}
+```
+The ExportMachine finds this entry in the Resolutions provided by the user, and the ConnectionExporter uses this to populate its `export` payload
+```
+{
+   "id": "00000000-0000-0000-0000-000000000000"
+}
+```
+The ConectionExporter does NOT actually export anything, it just returns this ID.
+
+The ExportMachine adds this ID to the list of Resolutions:
+```
+{
+  "type": "AdfResourceNameToFabricResourceId",
+  "key": "Connection:BlobStore1",
+  "value": "56655558-4e18-4278-ab79-3a72ab33940b"
+}
+```
+exactly "as though" the ConnectionExporter had actually created the Connection.
+
+Above, we saw how the PipelineExporter uses this new Resolution to populate a field in a Copy Activity.
+
+This is a consistent system, and it's good to be consistent. This system will also isolates the details of "exporting" a Connection, so that, if we ever do really export a Connection, we need to change only the ConnectionExporter.
+
 
