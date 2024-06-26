@@ -42,7 +42,7 @@ Now, you're ready to Upgrade!
 ```
 Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
 ```
-2) If you need to include "Resolutions," (covered in the Tutorial and discussed below), then you can type
+2) If you need to include "Resolutions," (covered in the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) and discussed below), then you can type
 ```
 Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
 ```
