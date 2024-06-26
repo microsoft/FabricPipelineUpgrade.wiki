@@ -80,11 +80,11 @@ Fortunately, all _functional_ ADF and Fabric Pipelines form a [Directed Acyclic 
 ### Finishing a Resource before Export
 Now we have arranged the Export instructions to create the Fabric Resources in the correct order.
 
-Before we can actually create a Fabric Resource, we may need to populate its payload with the IDs of previously created Resources. We do this by executing the ResolveSteps in the `resolve` property of the progress. (See the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) for examples of the `resolve` property).
+Before we can create a Fabric Resource, we may need to populate its payload with the IDs of previously created Resources. We do this by executing the ResolveSteps in the `resolve` property of the progress. (See the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) for examples of the `resolve` property).
 
-For the moment, we will ignore the ResolveStep of an exported Connection. It deserves its own discussion. For now, we will assume that the Connection has been "exported" and has a Fabric Resource ID, and now it's time to Export a Pipeline that includes an Activity that needs that Connection ID.
+For the moment, we will ignore the ResolveStep of an exported Connection. It deserves its own discussion. For now, we will assume that the Connection has been "exported" and has a Fabric Resource ID, and now it's time to Export a Pipeline that includes a Copy Activity that needs that Connection ID.
 
-But first! When the ExportMachine "exported" the Connection, it added a Resolution for that Connection. This list was initialized with the Resolutions in the FabricUpgradeProgress (again, see the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) to explain that sentence). That Resolution for the Connection looks like this:
+But first! When the ExportMachine "exported" the Connection, it added a Resolution for that Connection. This list was initialized with the Resolutions in the FabricUpgradeProgress (again, see the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) to explain that sentence). The new Resolution for the Connection looks like this:
 ```
 {
   "type": "AdfResourceNameToFabricResourceId",
@@ -94,7 +94,7 @@ But first! When the ExportMachine "exported" the Connection, it added a Resoluti
 ```
 where the `value` is the Connection ID. A similar Resolution would be added when we create a Pipeline.
 
-A ResolveStep for this Pipeline will look like this:
+A ResolveStep for the Pipeline with a Copy Activity will look like this:
 ```
 {
   "type": "AdfResourceNameToFabricResourceId",
@@ -103,4 +103,12 @@ A ResolveStep for this Pipeline will look like this:
 }
 ```
 
-When the PipelineExporter sees this ResolveStep, it asks the ExportMachine to "resolve" the `type` and `key` to a GUID and receives the `value` from the Resolution. Then, the PipelineExporter sticks that GUID at the `targetPath` of the Pipeline's JSON payload. That `targetPath` is exactly where this Connection ID needs to go.
+When the PipelineExporter sees this ResolveStep, it asks the ExportMachine to "resolve" the `type` and `key` to a GUID and the ExportMachine returns the `value` from the Resolution (i.e., the Connection ID). Then, the PipelineExporter sticks that GUID at the `targetPath` of the Pipeline's JSON payload. That `targetPath` is exactly where this Connection ID needs to go.
+
+## Exporting a Connection
+Since we're talking about Export now, we may as well be complete, and discuss this.
+
+You may have noticed earlier that we don't export a Connection, we "export" a Connection. Those air-quotes are there because we don't actually create a Connection in the FabricUpgrader. Instead, the user manually creates a Connection, and tells the FabricUpgrader its Connection ID. The FabricUpgrader uses this to _pretend_ to create a Connection.
+
+In the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), you saw how the user did this: the user sent a list of Resolutions to the FabricUpgrader, each of which said, "For this LinkedService, pretend to create a Connection and pretend you got back this GUID."
+
