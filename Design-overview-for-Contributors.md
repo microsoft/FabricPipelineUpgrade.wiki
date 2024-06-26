@@ -160,26 +160,43 @@ Now that we understand what the Convert stage needs to make, let's see how Fabri
 
 The Convert stage is built around a set of classes called Upgraders. Each type of Upgrader converts an ADF Pipeline, Activity, Dataset, or LinkedService into a corresponding Fabric Pipeline, Activity, DatasetSettings, or Connection.
 
+The FabricUpgradeMachine performs these conversions by executing each of the following steps. 
+
+Note: Each step invokes a method on _all_ Upgraders before moving on to the next step; this prevents us from accidentally creating a Fabric Resource and then failing to make a later Fabric Resource.
+
+Note: If any Upgrader generates an Alert other than a Warning, then the FabricUpgradeMachine will finish the current step (to collect _all_ the Alerts for this step) but will not continue on to the subsequent steps.
+
 ## Build Upgraders
-The UpgradeMachine builds an Upgrader for each of the ADF Resources described in its input progress.
+The UpgradeMachine constructs an Upgrader object for each of the ADF Resources described in its input progress.
 
 ## Compile Upgraders
-The UpgradeMachine then "Compiles" each Upgrader. This step combines a "pre-check" and useful preparations.
+The FabricUpgradeMachine "Compiles" each Upgrader. This step combines a "pre-check" and useful preparations.
 
 Here, each Upgrader validates its ADF Resource's properties. It may also do a little preparation for later stages.
 
 If the ADF Resources imported from an ADF Support File contain a Dataset that we cannot upgrade, then in the Compile step, the UnsupportedDatasetUpgrader will generate an Alert that prevents Upgrading from continuing. Ditto for LinkedServices.
 
+If we try to upgrade a Trigger, then the UnsupportedTriggerUpgrader will simply generate a Warning to tell the user that it did not Upgrade the Trigger.
+
+If we try to upgrade an unsupported Activity, then the UnsupportedActivityUpgrader will
+1) Make a "stub" Activity (Wait for 0 seconds), and
+2) Generate a Warning to tell the user about this.
+We handle unsupported Activities this way in order to show the user what we _can_ do, and how close we are to doing what they want.
+
 ## PreSort and Sort Upgraders
-When discussing the Export stage, above, we saw what these do: they sort the Upgraders into an order that can be Exported.
+When discussing the Export stage, above, we saw what this step does: it sorts the Upgraders into an order that can be Exported.
 
 ## Generate Export Instructions
 Now we get to the meat of the FabricUpgrader. This step extracts from each Upgrader the Export "instructions" that will be passed on to the Export-FabricResources cmdlet.
 
+Each ExportInstruction contains a `resolve` property that tells the Exporter how to "finish" the payload for the Fabric Resource.
+
+Each ExportInstruction contains an `export` property that contains the payload that is sent to the PublicApiClient to create a Fabric Resource.
+
 ### EvaluateSymbol()
 The core of each Upgrader is the `EvaluateSymbol()` method. Here, the Upgrader produces an object that describes (part of) itself to another component.
 
-The PipelineUpgrader produces an ExportInstruction that is passed along to the Export stage.
+The PipelineUpgrader produces an ExportInstruction that is passed along to the Export stage. To do so, it collates the ExportInstructions from each of its Activities.
 
 An ActivityUpgrader produces a Fabric Activity object that is incorporated into a Pipeline's ExportInstruction. An ActivityUpgrader may also produce part of the `resolve` property of its Pipeline's ExportInstruction.
 
