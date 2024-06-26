@@ -1,5 +1,6 @@
 This document is intended to provide a high-level design overview for Contributors.
-The real design document is, of course, the code itself; this document will help you get started.
+
+The real design document is, of course, the code itself; this document should help you get started.
 
 # The General Structure
 
@@ -172,9 +173,9 @@ The UpgradeMachine constructs an Upgrader object for each of the ADF Resources d
 ## Compile Upgraders
 The FabricUpgradeMachine "Compiles" each Upgrader. This step combines a "pre-check" and useful preparations.
 
-Here, each Upgrader validates its ADF Resource's properties. It may also do a little preparation for later stages.
+Here, each Upgrader validates its ADF Resource's properties. It may also do a little preparation for later steps. For example, a PipelineUpgrader will build the Upgraders for each of its Activities. An IfConditionActivityUpgrader will build the Upgraders for each if its "subActivities."
 
-If the ADF Resources imported from an ADF Support File contain a Dataset that we cannot upgrade, then in the Compile step, the UnsupportedDatasetUpgrader will generate an Alert that prevents Upgrading from continuing. Ditto for LinkedServices.
+If the ADF Resources imported from an ADF Support File contain a Dataset that we cannot upgrade, then in the Compile step, the UnsupportedDatasetUpgrader will generate an Alert that prevents the FabricUpgradeMachine from continuing to later steps. These same Alerts will "short-circuit" the Export stage. Ditto for unsupported LinkedService types.
 
 If we try to upgrade a Trigger, then the UnsupportedTriggerUpgrader will simply generate a Warning to tell the user that it did not Upgrade the Trigger.
 
@@ -187,14 +188,14 @@ We handle unsupported Activities this way in order to show the user what we _can
 When discussing the Export stage, above, we saw what this step does: it sorts the Upgraders into an order that can be Exported.
 
 ## Generate Export Instructions
-Now we get to the meat of the FabricUpgrader. This step extracts from each Upgrader the Export "instructions" that will be passed on to the Export-FabricResources cmdlet.
+Now we get to the meat of the FabricUpgrader. This step extracts from each Upgrader the "ExportInstructions" that will be passed on to the Export-FabricResources cmdlet.
 
 Each ExportInstruction contains a `resolve` property that tells the Exporter how to "finish" the payload for the Fabric Resource.
 
 Each ExportInstruction contains an `export` property that contains the payload that is sent to the PublicApiClient to create a Fabric Resource.
 
 ### EvaluateSymbol()
-The core of each Upgrader is the `EvaluateSymbol()` method. Here, each Upgrader produces an object that describes (part of) itself to another component.
+The core of each Upgrader is the `EvaluateSymbol()` method. Here, each Upgrader produces an object that describes (part of) itself to another Upgrader or to the FabricUpgradeMachine.
 
 The implementation of `EvaluateSymbol()` is pretty generic: It accepts the "name" of the Symbol to produce and returns a generic object to the caller.
 
@@ -212,7 +213,7 @@ TODO: A TriggerUpgrader
 A major part of converting an ADF Resource into a Fabric Resource is copying properties from the ADF Resource JSON into the Fabric Resource JSON. To facilitate this, the FabricUpgrader includes a class called PropertyCopier. A PropertyCopier is initialized with a "source" JSON and a "target" JSON. Its job is to copy properties from the source to the target in its `Copy()` method.
 
 There is a bit more to it:
-1) The PropertyCopier "validates" each property that it copies, to ensure that the value does not contain any illegal Expressions, like GlobalConfiguration.
+1) The PropertyCopier "validates" each property that it copies, to ensure that the value does not contain any references to illegal properties, like GlobalConfiguration.
 2) The PropertyCopier also deals with Dataset and LinkedService Parameters, discussed below.
 
 The PropertyCopier has a few different methods and parameters, so be sure to at least glance at this class.
@@ -222,7 +223,7 @@ It also has a `Set()` method, to assign a constant value to a property.
 ### Handling Parameters
 A Dataset and a LinkedService expose a set of Parameters. These Parameters can be included in a property of the Dataset or LinkedService (via an Expression aka "Dynamic Value").
 
-Definition: A Parameter Assignment is the assignment of a value to a Parameter, like "folderPath = Primary". It is a mapping of a Parameter to an actual value.
+Definition: A Parameter Assignment is the assignment of a value to a Parameter, like "folderPath = Primary". It is a mapping of a Parameter to an actual value. (It gets tricky when a Parameter Assignment is "folderPath = @pipeline().parameters.FolderPath," but we handle that).
 
 When Upgrader A wants Upgrader B to evaluate a Symbol, the Upgrader A may pass a set of Parameter Assignments to the call to `EvaluateSymbol()`. Upgrader B then uses those values to modify the properties returned in the Symbol.
 
@@ -230,11 +231,12 @@ An example is probably easiest here.
 
 A Json Blob Dataset exposes a Parameter named "folder" with a default value of "ABC", and its "folderPath" property is the Expression `@dataset().folder`.
 
-A CopyActivityUpgrader uses this Dataset for its source and sink but uses different Parameter Assignments for the two uses: For the source, "folder" is "Primary" and for the sink, "folder" is "Backup".
+A CopyActivityUpgrader uses this Dataset for its source and sink but uses different Parameter Assignments for the two uses: For the source, "folder" is "Primary" and for the sink, "folder" is "Backup". This Copy Activity is copying some file from the Primary folder to the Backup folder.
 
 The CopyActivityUpgrader needs to fill in the `datasetSettings` for its source, so it asks the DatasetUpgrader to evaluate the Symbol `datasetSettings` with "folder = Primary".
 
-The DatasetUpgrader (temporarily, locally) applies this parameter value (frolic through the code for the details) and returns a Symbol whose "folderPath" property is "Primary".
+The DatasetUpgrader (temporarily and locally) applies this Parameter Assignment (frolic through the code for the details) and returns a Symbol whose "folderPath" property is "Primary".
 
 Then, the CopyActivityUpgrader repeats this process for its sink. This time, the DatasetUpgrader returns a Symbol whose "folderPath" is "Backup".
 
+If the Copy Activity had not specified a Parameter Assignment for "folder," then the DatasetUpgrader would use the default value of "ABC".
