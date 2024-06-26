@@ -247,3 +247,5 @@ If the Copy Activity had not specified a Parameter Assignment for "folder," then
 All that's left is to build the FabricUpgradeProgress object that is passed to the Export stage.
 
 The `result` field of this progress contains an `exportableFabricResources` property, which contains all the ExportInstructions built by the Convert stage.
+
+# The Tests
