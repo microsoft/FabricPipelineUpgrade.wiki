@@ -9,11 +9,12 @@ Clone this repository: `git clone https://github.com/microsoft/FabricUpgrade.git
 Open in Visual Studio 2022 the file at `<repo>\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule.sln`
 
 # Contributing code
-Do at least walk through the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), and inspect the product of each step 
+Do at least walk through the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), and inspect the product of each step. 
 
 Read through [the design overview for Contributors](https://github.com/microsoft/FabricUpgrade/wiki/Design-overview-for-Contributors).
 
-TODO
+If you _still_ want to contribute, then it's time to move on to [How To: Add an Upgrader](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-an-Upgrader)
+
 
 # Publishing the FabricUpgrade PowerShell Module
 Send an email to adfupgrader@microsoft.com to request an official build and publish.
