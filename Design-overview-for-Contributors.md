@@ -249,3 +249,54 @@ All that's left is to build the FabricUpgradeProgress object that is passed to t
 The `result` field of this progress contains an `exportableFabricResources` property, which contains all the ExportInstructions built by the Convert stage.
 
 # The Tests
+The tests for this module are found it the FabricUpgradePowerShellModuleTests project.
+
+This project contains some subfolder that hold the test configuration files, the ADF support files, and a few Resolutions files.
+
+There are three main classes of tests, described in the sections to follow.
+
+## Tests overview
+Most of the tests use a test configuration file, that contains the inputs and expected outputs for a variety of tests. These test configurations specify an ADF support file to load, an initial FabricUpgradeProgress, some additional operations (like resolutions, etc), and some expected outputs.
+
+## Expression tests
+There are a handful of tests for expression evaluation, expression validation, and some Parameter Assignments.
+
+## Handler tests
+These tests verify the behavior of the system for Import-AdfSupportFile, Import-FabricResolutions, and ConvertTo-FabricResources.
+
+Basically, everything except the last bit in Export-FabricResources (which is covered in the End-to-End tests).
+
+## End-to-End tests
+Okay, not _quite_ end-to-end. We don't actually invoke the cmdlet entrypoints. These tests verify all of the steps for the Import | Convert | Export command.
+
+There are a few details worth discussing.
+
+### The HttpClientFactory
+The FabricUpgrade module lets us (sort of) inject an HttpClientFactory into the PublicApiClient. If you look in the `Services` class, you will see this global factory that makes HttpClients. We perform this half-injection so we can override the HttpClient's behavior with a DelegatingHandler that calls into our TestPublicApiEndpoints class rather than make a real HTTP call. This means that even the PublicApiClient code is fully tested!
+
+### The TestPublicApiEndpoints
+The TestHttpClientFactory makes HttpClients that are initialized with a DelegatingHandler that "diverts" the Http Request pathway. This DelegatingHandler sends the Http Request to the TestPublicApiEndpoints and returns the response from that call.
+
+The TestPublicApiEndpoints object acts a lot like the "real" PublicAPI REST endpoints. You can dig around in this class for a while to see all the cool stuff that it does.
+
+This class lets us simulate a few behaviors:
+1) We can "prestock" some Pipelines: If a Pipeline already exists, then the PublicApiClient should **update** that Pipeline.
+2) We can "reserve" a Pipeline name: If the PublicApiClient tries to create a Pipeline with a "reserved" name, then the PublicAPI returns a specific error message. The TestPublicApiEndpoints class returns the same error.
+3) We can check which calls the PublicApiClient made.
+4) We can inspect the objects that were created or updated with `ReadItemDirectly()`. This lets us verify that the Upgrader sent the correct payloads.
+
+### Pre-generated GUIDs
+We don't want the TestPublicApiEndpoints to return hardcoded GUIDs; a copy-paste error could result in bad code passing when it should not.
+
+Therefore, the E2E test "pre-generates" a list of GUIDs and sends that to the TestPublicApiEndpoints.
+
+That could make testing difficult: What should a test expect for a Pipeline ID if these are generated at runtime?
+
+To handle this, the E2E test loads its test configuration, and then "tweaks" a few selected locations in the expected values to match the pre-generated GUIDs. This happens in `EndToEndTestConfiguration.UpdateItemGuids()`.
+
+### GuidSubstitutions
+In a few of the test configuration files, you will see a `guidSubstitutions` properties. This is used to ensure that an "expectedItem" that has an ExecutePipeline activity will get the GUID of the other Pipeline in the right spot.
+
+This operation modifies the `expectedItems` to match the pre-generated GUID that will be assigned to the invoked Pipeline.
+
+This operation also happens in `EndToEndTestConfiguration.UpdateItemGuids()`.
