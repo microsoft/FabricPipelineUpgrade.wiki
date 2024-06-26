@@ -256,7 +256,7 @@ This project contains some subfolder that hold the test configuration files, the
 There are three main classes of tests, described in the sections to follow.
 
 ## Tests overview
-Most of the tests use a test configuration file, that contains the inputs and expected outputs for a variety of tests. These test configurations specify an ADF support file to load, an initial FabricUpgradeProgress, some additional operations (like resolutions, etc), and some expected outputs.
+Most of the tests use a test configuration file. Each test configuration contains the inputs and expected outputs for a variety of tests. These test configurations specify an ADF support file to load, an initial FabricUpgradeProgress, some additional operations (like resolutions, etc.), and some expected outputs.
 
 ## Expression tests
 There are a handful of tests for expression evaluation, expression validation, and some Parameter Assignments.
@@ -267,7 +267,7 @@ These tests verify the behavior of the system for Import-AdfSupportFile, Import-
 Basically, everything except the last bit in Export-FabricResources (which is covered in the End-to-End tests).
 
 ## End-to-End tests
-Okay, not _quite_ end-to-end. We don't actually invoke the cmdlet entrypoints. These tests verify all of the steps for the Import | Convert | Export command.
+Okay, not _quite_ end-to-end. We don't actually invoke the cmdlet entrypoints. These tests verify all of the steps for the Import | Convert | Export pipeline.
 
 There are a few details worth discussing.
 
@@ -300,3 +300,6 @@ In a few of the test configuration files, you will see a `guidSubstitutions` pro
 This operation modifies the `expectedItems` to match the pre-generated GUID that will be assigned to the invoked Pipeline.
 
 This operation also happens in `EndToEndTestConfiguration.UpdateItemGuids()`.
+
+### JsonUtils.DeepCompare()
+This method replicates JToken.DeepEquals() and also identifies the location and nature of all of the mismatches. This is a lot more powerful than DeepEquals().
