@@ -3,6 +3,20 @@ The real design document is, of course, the code itself; this document will help
 
 # The General Structure
 
+## The FabricUpgradeProgress
+The FabricUpgradeProgress is a class that is both the input and the output from each stage of Upgrading.
+
+By making the input and output the same class, we can easily chain together a sequence of FabricUpgrader cmdlets by using the PowerShell "pipe" feature:
+```
+Import-AdfSupportFile ... | ConvertTo-FabricResources | Export-FabricResources ...
+```
+Each of these cmdlets examines the FabricUpgradeProgress produced by the previous cmdlet.
+1) Each cmdlet will include in its output all "alerts" appearing in the "running" progress.
+2) If the "running" progress includes errors, then the cmdlet will skip its own operations and return that same progress.
+3) If the "running" progress includes `resolutions`, then the cmdlet will include those `resolutions` in its output.
+
+> A note to Contributors: It has occurred to me to make the FabricUpgradeProgress strictly cumulative; in other words, each cmdlet only _adds_ information to the progress. This would cause the final progress to include the product of Import, Convert, and Export. I still like this idea, but the final progress was less legible to a human.
+
 ## The ExposedCommands
 The `ExposedCommands.cs` file includes the PowerShell cmdlets that are exposed by the FabricUpgrade PowerShell Module.
 
@@ -16,7 +30,77 @@ The [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade
 Each cmdlet calls into a FabricUpgradeHandler method with its parameters. The code places the vast bulk of the work in the FabricUpgradeHandler in order to make the FabricUpgrader testable.
 
 ## The Import stage
+During Import-AdfSupportFile, the FabricUpgrader builds an AdfSupportFileImporter, which unzips the support file and produces a FabricUpgradeProgress whose `result` includes an `importedResources` property for use in the Convert stage.
 
 ## The Convert (aka Upgrade) stage
+ConvertTo-FabricResources accepts a FabricUpgradeProgress whose `result` includes an `importedResources` property.
+
+This stage produces a FabricUpgradeProgress whose `result` includes an `exportableFabricResources` property. 
+
+This stage is the stage most in need of contribution: All of the work to convert Activities and Datasets from ADF to Fabric occurs here.
 
 ## The Export stage
+The Export-FabricResources stage accepts a FabricUpgradeProgress whose `result` includes an `exportableFabricResources` property.
+
+This stage invokes the Fabric PublicAPI endpoints to create or update Fabric Items (aka Resources aka Artifacts).
+
+This stage produces a FabricUpgradeProgress whose `result` includes an `exportedFabricResources` property.
+
+Currently, there is no expectation that the output from this stage will be fed into any other stage: this is the end of the line.
+
+# Exporting Fabric Resources
+We'll start at the end, so we can motivate the earlier stages.
+
+The Export-FabricResources stage calls the Fabric PublicAPI endpoints to create or update the Fabric Resources.
+
+## Simple Exports
+Some Exports are simple: there's one Pipeline with no dependencies.
+
+When this happens, the Export stage is not very interesting: Export just creates the necessary PublicAPI payloads and calls the necessary PublicAPI endpoints.
+
+## Exports with dependencies
+Other Exports are more complicated: A Pipeline may "depend on" other Fabric Resources:
+1) A Copy Activity requires Connections.
+2) An ExecutePipeline or InvokePipeline requires the invoked Pipeline to exist.
+
+There are two ways to view a dependency:
+1) Fabric will not allow you to create a Pipeline with a Copy Activity whose Connection ID is not valid.
+2) When we make a Pipeline, we need to populate the IDs of that Pipeline's dependencies.
+
+### Sorting the Export of Resources
+Consider an Export of two Resources, A and B, where A "depends on" B. For example, Pipeline A has an ExecutePipeline Activity that executes Pipeline B.
+Once we have created B, then we need to populate a property in Pipeline A's payload with Pipeline B's ID.
+
+We cannot possibly know the ID of Pipeline B until _after_ we have created B, so we need to wait until the Export phase to "finish" Pipeline A's payload.
+
+In order for this to work, we need to create Fabric Resources in a specific order: If A depends on B, then we must create B first. Then we can "finish" A's payload with B's Fabric Resource ID, and then we can create A.
+
+Fortunately, all _functional_ ADF and Fabric Pipelines form a [Directed Acyclic Graph (DAG)](https://en.wikipedia.org/wiki/Directed_acyclic_graph), where each vertex is a Resource, and each dependency is a directed edge. Because this is true, we can "sort" this DAG using a [topological sort](https://en.wikipedia.org/wiki/Topological_sorting) of these Resources to compute the correct order in which to create Resources. The `PreSort` and `Sort` methods in the **Convert** stage exist precisely to perform these essential tasks.
+
+### Finishing a Resource before Export
+Now we have arranged the Export instructions to create the Fabric Resources in the correct order.
+
+Before we can actually create a Fabric Resource, we may need to populate its payload with the IDs of previously created Resources. We do this by executing the ResolveSteps in the `resolve` property of the progress. (See the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) for examples of the `resolve` property).
+
+For the moment, we will ignore the ResolveStep of an exported Connection. It deserves its own discussion. For now, we will assume that the Connection has been "exported" and has a Fabric Resource ID, and now it's time to Export a Pipeline that includes an Activity that needs that Connection ID.
+
+But first! When the ExportMachine "exported" the Connection, it added a Resolution for that Connection. This list was initialized with the Resolutions in the FabricUpgradeProgress (again, see the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) to explain that sentence). That Resolution for the Connection looks like this:
+```
+{
+  "type": "AdfResourceNameToFabricResourceId",
+  "key": "Connection:BlobStore1",
+  "value": "56655558-4e18-4278-ab79-3a72ab33940b"
+}
+```
+where the `value` is the Connection ID. A similar Resolution would be added when we create a Pipeline.
+
+A ResolveStep for this Pipeline will look like this:
+```
+{
+  "type": "AdfResourceNameToFabricResourceId",
+  "key": "Connection:BlobStore1",
+  "targetPath": "properties.activities[0].typeProperties.source.datasetSettings.externalReferences.connection"
+}
+```
+
+When the PipelineExporter sees this ResolveStep, it asks the ExportMachine to "resolve" the `type` and `key` to a GUID and receives the `value` from the Resolution. Then, the PipelineExporter sticks that GUID at the `targetPath` of the Pipeline's JSON payload. That `targetPath` is exactly where this Connection ID needs to go.
