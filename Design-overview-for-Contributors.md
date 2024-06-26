@@ -194,7 +194,9 @@ Each ExportInstruction contains a `resolve` property that tells the Exporter how
 Each ExportInstruction contains an `export` property that contains the payload that is sent to the PublicApiClient to create a Fabric Resource.
 
 ### EvaluateSymbol()
-The core of each Upgrader is the `EvaluateSymbol()` method. Here, the Upgrader produces an object that describes (part of) itself to another component.
+The core of each Upgrader is the `EvaluateSymbol()` method. Here, each Upgrader produces an object that describes (part of) itself to another component.
+
+The implementation of `EvaluateSymbol()` is pretty generic: It accepts the "name" of the Symbol to produce and returns a generic object to the caller.
 
 The PipelineUpgrader produces an ExportInstruction that is passed along to the Export stage. To do so, it collates the ExportInstructions from each of its Activities.
 
@@ -206,4 +208,22 @@ A LinkedServiceUpgrader produces an ExportInstruction that is special. We've see
 
 TODO: A TriggerUpgrader
 
+### Handling Parameters
+A Dataset and a LinkedService expose a set of Parameters. These Parameters can be included in a property of the Dataset or LinkedService (via an Expression aka "Dynamic Value").
+
+Definition: A Parameter Assignment is the assignment of a value to a Parameter, like "folderPath = Primary". It is a mapping of a Parameter to an actual value.
+
+When Upgrader A wants Upgrader B to evaluate a Symbol, the Upgrader A may pass a set of Parameter Assignments to the call to `EvaluateSymbol()`. Upgrader B then uses those values to modify the properties returned in the Symbol.
+
+An example is probably easiest here.
+
+A Json Blob Dataset exposes a Parameter named "folder" with a default value of "ABC", and its "folderPath" property is the Expression `@dataset().folder`.
+
+A CopyActivityUpgrader uses this Dataset for its source and sink but uses different Parameter Assignments for the two uses: For the source, "folder" is "Primary" and for the sink, "folder" is "Backup".
+
+The CopyActivityUpgrader needs to fill in the `datasetSettings` for its source, so it asks the DatasetUpgrader to evaluate the Symbol `datasetSettings` with "folder = Primary".
+
+The DatasetUpgrader (temporarily, locally) applies this parameter value (frolic through the code for the details) and returns a Symbol whose "folderPath" property is "Primary".
+
+Then, the CopyActivityUpgrader repeats this process for its sink. This time, the DatasetUpgrader returns a Symbol whose "folderPath" is "Backup".
 
