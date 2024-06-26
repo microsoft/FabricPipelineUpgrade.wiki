@@ -92,7 +92,7 @@ Before we can create a Fabric Resource, we may need to populate its payload with
 
 For the moment, we will ignore the ResolveStep of an exported Connection. It deserves its own discussion. For now, we will assume that the Connection has been "exported" and has a Fabric Resource ID, and now it's time to Export a Pipeline that includes a Copy Activity that needs that Connection ID.
 
-But first! When the ExportMachine "exported" the Connection, it added a Resolution for that Connection. This list was initialized with the Resolutions in the FabricUpgradeProgress (again, see the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) to explain that sentence). The new Resolution for the Connection looks like this:
+But first! When the FabricExportMachine "exported" the Connection, it added a Resolution for that Connection. This list was initialized with the Resolutions in the FabricUpgradeProgress (again, see the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) to explain that sentence). The new Resolution for the Connection looks like this:
 ```
 {
   "type": "AdfResourceNameToFabricResourceId",
@@ -111,7 +111,7 @@ A ResolveStep for the Pipeline with a Copy Activity will look like this:
 }
 ```
 
-When the PipelineExporter sees this ResolveStep, it asks the ExportMachine to "resolve" the `type` and `key` to a GUID and the ExportMachine returns the `value` from the Resolution (i.e., the Connection ID). Then, the PipelineExporter sticks that GUID at the `targetPath` of the Pipeline's JSON payload. That `targetPath` is exactly where this Connection ID needs to go.
+When the PipelineExporter sees this ResolveStep, it asks the FabricExportMachine to "resolve" the `type` and `key` to a GUID and the FabricExportMachine returns the `value` from the Resolution (i.e., the Connection ID). Then, the PipelineExporter sticks that GUID at the `targetPath` of the Pipeline's JSON payload. That `targetPath` is exactly where this Connection ID needs to go.
 
 ## Exporting a Connection
 Since we're talking about Export, we may as well be complete and discuss this now.
@@ -129,7 +129,7 @@ The ConnectionExporter sees a ResolveStep in its instructions:
    ...
 }
 ```
-The ConnectionExporter asks the ExportMachine to resolve this `type` and `key`. The ExportMachine finds this `type` and `key` in the Resolutions **provided by the user** and returns that Resolution's `value`.
+The ConnectionExporter asks the FabricExportMachine to resolve this `type` and `key`. The FabricExportMachine finds this `type` and `key` in the Resolutions **provided by the user** and returns that Resolution's `value`.
 
 The ConnectionExporter uses that value to populate its `export` payload, which initially looks like this:
 ```
@@ -139,7 +139,7 @@ The ConnectionExporter uses that value to populate its `export` payload, which i
 ```
 The ConectionExporter does NOT actually create a Connection; it just returns this ID to the FabricExportMachine. The ConnectionExporter _pretends_ to create a Connection and _pretends_ to get back this ID.
 
-The ExportMachine has no idea that it has been deceived, so it adds this ID to _its_ list of Resolutions:
+The FabricExportMachine has no idea that it has been deceived, so it adds this ID to _its_ list of Resolutions:
 ```
 {
   "type": "AdfResourceNameToFabricResourceId",
@@ -147,7 +147,7 @@ The ExportMachine has no idea that it has been deceived, so it adds this ID to _
   "value": "56655558-4e18-4278-ab79-3a72ab33940b"
 }
 ```
-exactly "as though" the ConnectionExporter had actually created the Connection. (Note that the `type` is `AdfResourceNameToFabricResourceId`, which is the `type` of Resolution that the ExportMachine makes after an Exporter creates a Fabric Resource).
+exactly "as though" the ConnectionExporter had actually created the Connection. (Note that the `type` is `AdfResourceNameToFabricResourceId`, which is the `type` of Resolution that the FabricExportMachine makes after an Exporter creates a Fabric Resource).
 
 Above, we saw how the PipelineExporter uses this new Resolution to populate a field in a Copy Activity.
 
