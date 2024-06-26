@@ -8,7 +8,7 @@ Some parts of this document will make a _lot_ more sense after you have complete
 You might think to use the `[JsonTransformation]` attribute on some model classes. Unfortunately, this requires loading a NuGet package that is not immediately available to PowerShell. If you know how to fix this issue, consider contributing such a fix.
 
 # Building and trying the module
-You can build the VS2002 solution in FabricUpgradePowerShellModule/FabricUpgradePowerShellModule/FabricUpgradePowerShellModule.sln.
+After you have cloned the Repository (see [How To: Become a Contributor](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Become-a-Contributor) for instructions), then you can build the VS2002 solution in `<repository root>\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule.sln`.
 
 Once you've built the module, you should see FabricUpgrade.dll in the ToPublish folder. If you want to import this module from your local build, you can directly import the DLL that you built. Right-click on the DLL and select "Copy as path". Then, in a PowerShell 7 (x64) window, type:
 ```
