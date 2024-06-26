@@ -7,6 +7,39 @@ Some parts of this document will make a _lot_ more sense after you have complete
 # A quick note
 You might think to use the `[JsonTransformation]` attribute on some model classes. Unfortunately, this requires loading a NuGet package that is not immediately available to PowerShell. If you know how to fix this issue, consider contributing such a fix.
 
+# Building and trying the module
+You can build the VS2002 solution in FabricUpgradePowerShellModule/FabricUpgradePowerShellModule/FabricUpgradePowerShellModule.sln.
+
+Once you've built the module, you should see FabricUpgrade.dll in the ToPublish folder. If you want to import this module from your local build, you can directly import the DLL that you built. Right-click on the DLL and select "Copy as path". Then, in a PowerShell 7 (x64) window, type:
+```
+Import-Module <Ctrl+V to paste that path to FabricUpgrade.dll>
+```
+and hit Enter.
+
+To verify that all went well, in that PowerShell window, type:
+```
+Get-Module FabricUpgrade
+```
+and hit Enter. You should see:
+```
+ModuleType Version    PreRelease Name                                ExportedCommands
+---------- -------    ---------- ----                                ----------------
+Binary     1.0.0.0               FabricUpgrade                       {Import-AdfSupportFile, ConvertTo-FabricResources…
+```
+To further inspect the module, type
+```
+Get-Command -Module FabricUpgrade
+```
+and hit Enter. You should see:
+```
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Cmdlet          ConvertTo-FabricResources                          1.0.0.0    FabricUpgrade
+Cmdlet          Export-FabricResources                             1.0.0.0    FabricUpgrade
+Cmdlet          Import-AdfSupportFile                              1.0.0.0    FabricUpgrade
+Cmdlet          Import-FabricResolutions                           1.0.0.0    FabricUpgrade
+```
+
 # The General Structure
 
 ## The FabricUpgradeProgress
