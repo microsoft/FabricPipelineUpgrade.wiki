@@ -137,9 +137,9 @@ The ConnectionExporter uses that value to populate its `export` payload, which i
    "id": "00000000-0000-0000-0000-000000000000"
 }
 ```
-The ConectionExporter does NOT actually create a Connection; it just returns this ID. The ConnectionExporter _pretends_ to create a Connection and _pretends_ to get back this ID.
+The ConectionExporter does NOT actually create a Connection; it just returns this ID to the FabricExportMachine. The ConnectionExporter _pretends_ to create a Connection and _pretends_ to get back this ID.
 
-The ExportMachine has no idea that it has been deceived, so it adds this ID to its list of Resolutions:
+The ExportMachine has no idea that it has been deceived, so it adds this ID to _its_ list of Resolutions:
 ```
 {
   "type": "AdfResourceNameToFabricResourceId",
