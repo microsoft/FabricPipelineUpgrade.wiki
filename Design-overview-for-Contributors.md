@@ -208,6 +208,15 @@ A LinkedServiceUpgrader produces an ExportInstruction that is special. We've see
 
 TODO: A TriggerUpgrader
 
+### The PropertyCopier
+A major part of converting an ADF Resource into a Fabric Resource is copying properties from the ADF Resource JSON into the Fabric Resource JSON. To facilitate this, the FabricUpgrader includes a class called PropertyCopier. A PropertyCopier is initialized with a "source" JSON and a "target" JSON. Its job is to copy properties from the source to the target in its `Copy()` method.
+
+There is a bit more to it:
+1) The PropertyCopier "validates" each property that it copies, to ensure that the value does not contain any illegal Expressions, like GlobalConfiguration.
+2) The PropertyCopier also deals with Dataset and LinkedService Parameters, discussed below.
+
+The PropertyCopier has a few different methods and parameters, so be sure to at least glance at this class.
+ 
 ### Handling Parameters
 A Dataset and a LinkedService expose a set of Parameters. These Parameters can be included in a property of the Dataset or LinkedService (via an Expression aka "Dynamic Value").
 
