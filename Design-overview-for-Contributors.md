@@ -112,23 +112,26 @@ You may have noticed earlier that we don't export a Connection, we "export" a Co
 
 In the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), you saw how the user did this: the user sent a list of Resolutions to the FabricUpgrader, each of which said, "For this LinkedService, pretend to create a Connection and pretend you got back this GUID."
 
-The ConnectionExporter asks the ExportMachine to resolve
+The ConnectionExporter sees a ResolveStep in its instructions:
 ```
 {
    "type": "LinkedServiceToConnectionId",
    "key": "BlobStore1",
-   "targetPath": "id"
+   "targetPath": "id",
+   ...
 }
 ```
-The ExportMachine finds this entry in the Resolutions provided by the user, and the ConnectionExporter uses this to populate its `export` payload
+The ConnectionExporter asks the ExportMachine to resolve this `type` and `key`. The ExportMachine finds this `type` and `key` in the Resolutions **provided by the user** and returns that Resolution's `value`.
+
+The ConnectionExporter uses that value to populate its `export` payload, which initially looks like this:
 ```
 {
    "id": "00000000-0000-0000-0000-000000000000"
 }
 ```
-The ConectionExporter does NOT actually export anything, it just returns this ID.
+The ConectionExporter does NOT actually create a Connection; it just returns this ID. The ConnectionExporter _pretends_ to create a Connection and _pretends_ to get back this ID.
 
-The ExportMachine adds this ID to the list of Resolutions:
+The ExportMachine has no idea that it has been deceived, so it adds this ID to its list of Resolutions:
 ```
 {
   "type": "AdfResourceNameToFabricResourceId",
@@ -136,10 +139,10 @@ The ExportMachine adds this ID to the list of Resolutions:
   "value": "56655558-4e18-4278-ab79-3a72ab33940b"
 }
 ```
-exactly "as though" the ConnectionExporter had actually created the Connection.
+exactly "as though" the ConnectionExporter had actually created the Connection. (Note that the `type` is `AdfResourceNameToFabricResourceId`, which is the `type` of Resolution that the ExportMachine makes after an Exporter creates a Fabric Resource).
 
 Above, we saw how the PipelineExporter uses this new Resolution to populate a field in a Copy Activity.
 
-This is a consistent system, and it's good to be consistent. This system will also isolates the details of "exporting" a Connection, so that, if we ever do really export a Connection, we need to change only the ConnectionExporter.
+This is a consistent system, and it's good to be consistent. This system also isolates the details of "exporting" a Connection; this way, if we ever _do_ really export a Connection, we need to change only the ConnectionExporter.
 
 
