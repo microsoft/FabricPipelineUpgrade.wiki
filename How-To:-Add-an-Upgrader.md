@@ -35,6 +35,22 @@ A LinkedService Upgrader is actually one of the easiest to add, because this kin
 Let's walk through the process of creating an Upgrader for a Foo LinkedService.
 
 ## Add the new Upgrader class
-1) Add a new file, FooLinkedServiceUpgrader.cs in the Upgraders/LinkedServiceUpgraders folder. You can just copy an existing LinkedService Upgrader to get started, and then fix up the names of the class (and the copyright comment at the top).
-2) In LinkedServiceUpgrader.cs, add the new LinkedService type to the strings in the LinkedServiceTypes at the top of this file.
+1) Add a new file, FooLinkedServiceUpgrader.cs in the Upgraders/LinkedServiceUpgraders folder.
+2) If your new LinkedService uses a ConnectionString (and most currently do?), then you can just copy TemplateConnectionStringLinkedServiceUpgrader.cs to get started, and then fix up the names of the class (and the copyright comment at the top).
+2) In LinkedServiceUpgrader.cs, add "Foo" to the strings in the LinkedServiceTypes at the top of this file.
 3) In LinkedServiceUpgrader.cs, add a new case to the `switch` statement in the `CreateLinkedServiceUpgrader()` method.
+
+## Adjusting your LinkedService Upgrader
+There are only a few things that a LinkedService Upgrader needs to do:
+1) Validate that it does not contain an Expression in certain parts of its connectionString.
+2) Build a connectionHint that the Export stage will return to the user if the user has not added a Resolution for this LinkedService.
+
+Note that if a Dataset uses a property from the connectionString, then it might be okay for that connectionString property to be an Expression.
+
+# Adding a Dataset Upgrader
+
+
+# Adding an Activity Upgrader
+
+
+
