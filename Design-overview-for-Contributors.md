@@ -156,7 +156,7 @@ This is a consistent system, and it's good to be consistent. This system also is
 > This is a ripe fruit for a Contributor: if the ConnectionExporter could actually create a Connection, that would be wonderful. We would still need the user to provide a Resolution that described _credentials_ for this new Connection, but that would be much easier than forcing the user to manually create a Connection. Further, I have seen rumors that there is now some PublicAPI endpoint to create a Connection, so maybe this isn't too far-fetched an idea.
 
 # The Convert stage
-Now that we understand what the Convert stage needs to make, let's see how FabricUpgrader actually makes that.
+The Convert stage needs to make the `exportableFabricResources` that the Export stage needs. Now that we understand what the Export stage needs, let's see how the Convert stage actually makes that.
 
 The Convert stage is built around a set of classes called Upgraders. Each type of Upgrader converts an ADF Pipeline, Activity, Dataset, or LinkedService into a corresponding Fabric Pipeline, Activity, DatasetSettings, or Connection.
 
