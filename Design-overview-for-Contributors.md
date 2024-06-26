@@ -4,6 +4,9 @@ The real design document is, of course, the code itself; this document should he
 
 Some parts of this document will make a _lot_ more sense after you have completed the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), so please do that!
 
+# A quick note
+You might think to use the `[JsonTransformation]` attribute on some model classes. Unfortunately, this requires loading a NuGet package that is not immediately available to PowerShell. If you know how to fix this issue, consider contributing such a fix.
+
 # The General Structure
 
 ## The FabricUpgradeProgress
