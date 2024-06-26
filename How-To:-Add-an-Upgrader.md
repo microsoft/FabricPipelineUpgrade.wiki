@@ -50,16 +50,21 @@ Note that if a Dataset uses a property from the connectionString, then it might 
 
 If your LinkedService does NOT use a connectionString, then you can still start with the template, but tweak it to acquire a few properties from the ADF LinkedService's JSON.
 
+## Add the corresponding Dataset Upgrader(s)
+Typically, a LinkedService has one or more DatasetUpgraders that use it. For example, the Binary Dataset, the Json Dataset, the DelimitedText Dataset, etc., all use the AzureBlobStorage LinkedService.
+
+In order to include a LinkedService in your Pipeline, you will need to add at least one of these DatasetUpgraders.
+
 # Adding a Dataset Upgrader
-I think that, at first, Contributors will be more likely to add Activity Upgraders, but, eventually, we'll finish those up, and all that will be left are DatasetUpgraders. And there are a _lot_ of them, and more keep showing up... So, we'll cover this next!
+A quick review: In ADF, Datasets are "first-class" Artifacts and Activities reference Datasets; in Fabric, however, Datasets appear only as `datasetSettings` in an Activity.
 
-A DatasetUpgrader's job is to construct a `datasetSettings` property for the Activity that includes it. Inspect the current Dataset Upgraders for examples of EvaluateSymbol().
+Therefore, a DatasetUpgrader's job is to construct a `datasetSettings` property for the Activity that includes it. For uniformity, each DatasetUpgrader's `EvaluateSymbol("datasetSettings")` calls `BuildDatasetSettings()`. Inspect the current Dataset Upgraders for examples of `BuildDatasetSettings()`.
 
-Some Datasets have all the properties that they need, and `BuildDatasetSettings()` just copies those properties from the ADF JSON to the Fabric JSON. The JsonDatasetUpgrader is a good example of this.
+Some Datasets have all the properties that they need to build a `datasetSettings`, and `BuildDatasetSettings()` just copies those properties from the ADF JSON to the Fabric JSON. The JsonDatasetUpgrader is a good example of this.
 
-Other Datasets need to grab at least one property from its LinkedService. The AzureSqlTableDatasetUpgrader is an example of this: The `datasetSettings` includes a `database` property that is extracted from the Dataset's LinkedService.
+Other Datasets need to grab at least one property from its LinkedService. The AzureSqlTableDatasetUpgrader is an example of this: The `datasetSettings` includes a `database` property that is extracted from the Dataset's LinkedService. You may need to go back to the LinkedService Upgrader and add code that handles this EvaluateSymbol() call (see AzureSqlDatabaseLinkedServiceUpgrader for an example, and _do_ read the comments).
 
-The trick here is to create an ADF Pipeline that uses this Dataset and a Fabric Pipeline that has the same behavior, and then compare the ADF Dataset JSON to the `datasetSettings` property of the corresponding Fabric Activity. This should provide enough guidance to determine the correct copy operations.
+A useful tactic here is to create an ADF Pipeline that uses this Dataset and a Fabric Pipeline that has the same behavior, and then compare the ADF Dataset JSON to the `datasetSettings` property of the corresponding Fabric Activity. This should provide enough guidance to determine the correct copy operations.
 
 # Adding an Activity Upgrader
 
