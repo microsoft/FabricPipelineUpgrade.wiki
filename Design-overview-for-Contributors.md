@@ -53,6 +53,12 @@ We'll start at the end, so we can motivate the earlier stages.
 
 The Export-FabricResources stage calls the Fabric PublicAPI endpoints to create or update the Fabric Resources.
 
+The input FabricUpgradeProgress contains a list of `exportableFabricResources`, and each entry in this list is a FabricExportInstruction. The `export` property of a FabricExportInstruction describes the Fabric Resource to create.
+
+For a Pipeline (the PublicAPI calls it a "DataPipeline"), the `export` property should be identical to the JSON you would see in the Fabric UX.
+
+For a Connection, well, the `export` property is a bit odd. We'll talk about "exporting" Connections later. 
+
 ## Simple Exports
 Some Exports are simple: there's one Pipeline with no dependencies.
 
@@ -65,7 +71,7 @@ Other Exports are more complicated: A Pipeline may "depend on" other Fabric Reso
 
 There are two ways to view a dependency:
 1) Fabric will not allow you to create a Pipeline with a Copy Activity whose Connection ID is not valid.
-2) When we make a Pipeline, we need to populate the IDs of that Pipeline's dependencies.
+2) When we make a Pipeline, we need to populate the IDs of that Pipeline's dependencies in the Pipeline's payload before we create the Pipeline.
 
 ### Sorting the Export of Resources
 Consider an Export of two Resources, A and B, where A "depends on" B. For example, Pipeline A has an ExecutePipeline Activity that executes Pipeline B.
@@ -76,6 +82,8 @@ We cannot possibly know the ID of Pipeline B until _after_ we have created B, so
 In order for this to work, we need to create Fabric Resources in a specific order: If A depends on B, then we must create B first. Then we can "finish" A's payload with B's Fabric Resource ID, and then we can create A.
 
 Fortunately, all _functional_ ADF and Fabric Pipelines form a [Directed Acyclic Graph (DAG)](https://en.wikipedia.org/wiki/Directed_acyclic_graph), where each vertex is a Resource, and each dependency is a directed edge. Because this is true, we can "sort" this DAG using a [topological sort](https://en.wikipedia.org/wiki/Topological_sorting) of these Resources to compute the correct order in which to create Resources. The `PreSort` and `Sort` methods in the **Convert** stage exist precisely to perform these essential tasks.
+
+(It's _possible_ to "describe" two Pipelines that call ExecutePipeline on each other, but we will not consider that to be _functional_).
 
 ### Finishing a Resource before Export
 Now we have arranged the Export instructions to create the Fabric Resources in the correct order.
@@ -144,5 +152,41 @@ exactly "as though" the ConnectionExporter had actually created the Connection. 
 Above, we saw how the PipelineExporter uses this new Resolution to populate a field in a Copy Activity.
 
 This is a consistent system, and it's good to be consistent. This system also isolates the details of "exporting" a Connection; this way, if we ever _do_ really export a Connection, we need to change only the ConnectionExporter.
+
+> This is a ripe fruit for a Contributor: if the ConnectionExporter could actually create a Connection, that would be wonderful. We would still need the user to provide a Resolution that described _credentials_ for this new Connection, but that would be much easier than forcing the user to manually create a Connection. Further, I have seen rumors that there is now some PublicAPI endpoint to create a Connection, so maybe this isn't too far-fetched an idea.
+
+# The Convert stage
+Now that we understand what the Convert stage needs to make, let's see how FabricUpgrader actually makes that.
+
+The Convert stage is built around a set of classes called Upgraders. Each type of Upgrader converts an ADF Pipeline, Activity, Dataset, or LinkedService into a corresponding Fabric Pipeline, Activity, DatasetSettings, or Connection.
+
+## Build Upgraders
+The UpgradeMachine builds an Upgrader for each of the ADF Resources described in its input progress.
+
+## Compile Upgraders
+The UpgradeMachine then "Compiles" each Upgrader. This step combines a "pre-check" and useful preparations.
+
+Here, each Upgrader validates its ADF Resource's properties. It may also do a little preparation for later stages.
+
+If the ADF Resources imported from an ADF Support File contain a Dataset that we cannot upgrade, then in the Compile step, the UnsupportedDatasetUpgrader will generate an Alert that prevents Upgrading from continuing. Ditto for LinkedServices.
+
+## PreSort and Sort Upgraders
+When discussing the Export stage, above, we saw what these do: they sort the Upgraders into an order that can be Exported.
+
+## Generate Export Instructions
+Now we get to the meat of the FabricUpgrader. This step extracts from each Upgrader the Export "instructions" that will be passed on to the Export-FabricResources cmdlet.
+
+### EvaluateSymbol()
+The core of each Upgrader is the `EvaluateSymbol()` method. Here, the Upgrader produces an object that describes (part of) itself to another component.
+
+The PipelineUpgrader produces an ExportInstruction that is passed along to the Export stage.
+
+An ActivityUpgrader produces a Fabric Activity object that is incorporated into a Pipeline's ExportInstruction. An ActivityUpgrader may also produce part of the `resolve` property of its Pipeline's ExportInstruction.
+
+A DatasetUpgrader produces a `datasetSettings` that appears in an Activity. A DatasetUpgrader also produces part of the `resolve` property of its Activity's Pipeline's ExportInstruction.
+
+A LinkedServiceUpgrader produces an ExportInstruction that is special. We've seen this special ExportInstruction earlier, when discussing the Export stage. This ExportInstruction is mostly just a `resolve` property, and that `resolve` property contains a "hint" to help the user create a new Connection and add its Resolution.
+
+TODO: A TriggerUpgrader
 
 
