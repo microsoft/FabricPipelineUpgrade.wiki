@@ -13,7 +13,9 @@ Do at least walk through the [Tutorial](https://github.com/microsoft/FabricUpgra
 
 Read through [the design overview for Contributors](https://github.com/microsoft/FabricUpgrade/wiki/Design-overview-for-Contributors).
 
-If you _still_ want to contribute, then it's time to move on to [How To: Add an Upgrader](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-an-Upgrader)
+If you _still_ want to contribute, then it's time to move on to [How To: Add an Upgrader](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-an-Upgrader).
+
+Want to do more? Try [this](https://github.com/microsoft/FabricUpgrade/wiki/Bigger-Contributions-to-consider)!
 
 
 # Publishing the FabricUpgrade PowerShell Module
