@@ -18,7 +18,7 @@ It should be sufficient to add a "Convert" test; there are plenty of examples to
 3) Download the support file and move that file into the TestFiles/AdfSupportFiles folder.
 4) Make a copy of the ConvertEmptyPipeline.json test file and name the copy "Convert<your pipeline name>.json".
 5) Open your new test config file and replace the "adfSupportFile" field with the name of your support file.
-6) Go to the `ConvertToFabricPipeline_Test()` test and add your test config file to the DataRows for that test.
+6) Go to the `ConvertToFabricPipeline_Test()` test and add a DataRow for your test config file.
 7) You can run the test now to verify that it fails.
 8) Create a Fabric Pipeline that you consider to have the same behavior as the ADF Pipeline.
 9) From the Fabric Pipeline's JSON and your understanding of what your Upgrader does, fill in the "expectedResponse" field in the test config.
@@ -48,8 +48,18 @@ There are only a few things that a LinkedService Upgrader needs to do:
 The template file shows some examples of both.
 Note that if a Dataset uses a property from the connectionString, then it might be okay for that connectionString property to be an Expression.
 
-# Adding a Dataset Upgrader
+If your LinkedService does NOT use a connectionString, then you can still start with the template, but tweak it to acquire a few properties from the ADF LinkedService's JSON.
 
+# Adding a Dataset Upgrader
+I think that, at first, Contributors will be more likely to add Activity Upgraders, but, eventually, we'll finish those up, and all that will be left are DatasetUpgraders. And there are a _lot_ of them, and more keep showing up... So, we'll cover this next!
+
+A DatasetUpgrader's job is to construct a `datasetSettings` property for the Activity that includes it. Inspect the current Dataset Upgraders for examples of EvaluateSymbol().
+
+Some Datasets have all the properties that they need, and `BuildDatasetSettings()` just copies those properties from the ADF JSON to the Fabric JSON. The JsonDatasetUpgrader is a good example of this.
+
+Other Datasets need to grab at least one property from its LinkedService. The AzureSqlTableDatasetUpgrader is an example of this: The `datasetSettings` includes a `database` property that is extracted from the Dataset's LinkedService.
+
+The trick here is to create an ADF Pipeline that uses this Dataset and a Fabric Pipeline that has the same behavior, and then compare the ADF Dataset JSON to the `datasetSettings` property of the corresponding Fabric Activity. This should provide enough guidance to determine the correct copy operations.
 
 # Adding an Activity Upgrader
 
