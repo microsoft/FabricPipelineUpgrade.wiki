@@ -242,3 +242,8 @@ The DatasetUpgrader (temporarily and locally) applies this Parameter Assignment 
 Then, the CopyActivityUpgrader repeats this process for its sink. This time, the DatasetUpgrader returns a Symbol whose "folderPath" is "Backup".
 
 If the Copy Activity had not specified a Parameter Assignment for "folder," then the DatasetUpgrader would use the default value of "ABC".
+
+## Package up the Output
+All that's left is to build the FabricUpgradeProgress object that is passed to the Export stage.
+
+The `result` field of this progress contains an `exportableFabricResources` property, which contains all the ExportInstructions built by the Convert stage.
