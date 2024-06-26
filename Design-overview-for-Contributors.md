@@ -106,7 +106,7 @@ A ResolveStep for the Pipeline with a Copy Activity will look like this:
 When the PipelineExporter sees this ResolveStep, it asks the ExportMachine to "resolve" the `type` and `key` to a GUID and the ExportMachine returns the `value` from the Resolution (i.e., the Connection ID). Then, the PipelineExporter sticks that GUID at the `targetPath` of the Pipeline's JSON payload. That `targetPath` is exactly where this Connection ID needs to go.
 
 ## Exporting a Connection
-Since we're talking about Export now, we may as well be complete, and discuss this.
+Since we're talking about Export, we may as well be complete and discuss this now.
 
 You may have noticed earlier that we don't export a Connection, we "export" a Connection. Those air-quotes are there because the FabricUpgrader does not actually create a Connection. Instead, the user manually creates a Connection, and tells the FabricUpgrader the Connection's ID. The FabricUpgrader uses this to _pretend_ to create a Connection.
 
