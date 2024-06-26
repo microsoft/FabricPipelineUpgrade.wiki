@@ -216,6 +216,8 @@ There is a bit more to it:
 2) The PropertyCopier also deals with Dataset and LinkedService Parameters, discussed below.
 
 The PropertyCopier has a few different methods and parameters, so be sure to at least glance at this class.
+
+It also has a `Set()` method, to assign a constant value to a property.
  
 ### Handling Parameters
 A Dataset and a LinkedService expose a set of Parameters. These Parameters can be included in a property of the Dataset or LinkedService (via an Expression aka "Dynamic Value").
