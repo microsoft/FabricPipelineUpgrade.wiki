@@ -12,6 +12,15 @@ Blob - JSON and Binary formats.
 
 Azure SQL Database.
 
+## Highest priority to add
+
+Blob Delimited Text
+
+ADLS Gen 2
+
+Other Blob file formats (Avro, etc.)
+
+SQL Server (not Azure)
 # Supported Activities
 ## Currently supported
 
