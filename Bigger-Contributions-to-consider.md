@@ -8,7 +8,7 @@ We need an official ADO pipeline to sign and publish the FabricUpgrade PowerShel
 
 Currently, the code does not reuse its HttpClient nor HttpClientHandler. Best practices says we should.
 
-The current method of acquiring a Fabric Access Token is terrible. We probably should NOT add that to this module. We should make a separate Microsoft.FabricManagement PowerShell module that provides functionality like the MicrosoftPowerBIMgmt PowerShell module.
+The current method of acquiring a Fabric Access Token is terrible. We probably should NOT add that to this module. We should make a separate Microsoft.FabricManagement PowerShell module that provides functionality, like the MicrosoftPowerBIMgmt PowerShell module does.
 
 The code that parses a LogicApps Workflow Expression is ad-hoc. It would be great to build a "real" parser here that was closer to the one used in LogicApps itself.
 
