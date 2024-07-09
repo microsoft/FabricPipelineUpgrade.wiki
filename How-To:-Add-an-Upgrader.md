@@ -43,7 +43,7 @@ It should be sufficient to add a "Convert" test; there are plenty of examples to
 10) Fix the code until the test passes ;).
 
 ### What sorts of things to test
-You don't need to support _every_ variation of an Activity or Dataset, but, if you don't support some variation:
+You don't need to support _every_ variation of an Activity or Dataset, but, if there are variations that you don't support:
 1) Your code should check for this variation and generate a Permanent Alert.
 2) You should have a test that demonstrates that the FabricUpgrader will fail when this variation is present.
 
