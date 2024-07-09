@@ -13,4 +13,6 @@ Perhaps, someday, there will be.
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/6435fb6c-db81-4d93-a655-9272608d12ff)
 
+Now, you can paste that Access Token anywhere you need it.
+
 Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat these steps.
