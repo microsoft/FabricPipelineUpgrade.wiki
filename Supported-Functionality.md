@@ -24,3 +24,15 @@ IfCondition
 Wait
 
 Web
+
+## Highest priority to add
+
+SetVariable
+
+Lookup
+
+SqlServerStoredProcedure
+
+GetMetadata
+
+ForEach
