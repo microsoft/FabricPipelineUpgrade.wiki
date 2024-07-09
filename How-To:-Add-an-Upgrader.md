@@ -9,6 +9,9 @@ You can find the tutorial here: [Tutorial](https://github.com/microsoft/FabricUp
 
 You can find the Design overview here: [Design overview for Contributors](https://github.com/microsoft/FabricUpgrade/wiki/Design-overview-for-Contributors).
 
+## Pick an Upgrader
+See the list of "Highest priority to add" lists [here](https://github.com/microsoft/FabricUpgrade/wiki/Supported-Functionality) to select a valuable candidate.
+
 ## Familiarize yourself with the Resource you want to Upgrade
 Some Resources are quite simple. The Wait Activity and the Fail Activity, for example, require little research. Alas, those are probably already handled. 
 
