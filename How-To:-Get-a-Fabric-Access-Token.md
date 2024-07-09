@@ -9,7 +9,7 @@ Perhaps, someday, there will be.
 3) Hit F12 to open the developer pane.
 4) Click the "Console" tab in the developer pane.
 5) Next to the ">" prompt, type `powerBIAccessToken` and hit Enter.
-6) Copy the access token: Hover over the string, right-click, and select "Copy string value."
+6) Copy the access token: Hover over the string, right-click, and select "Copy string contents."
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/6435fb6c-db81-4d93-a655-9272608d12ff)
 
