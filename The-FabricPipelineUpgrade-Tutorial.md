@@ -1,4 +1,4 @@
-This is the FabricUpgrade Tutorial.
+This is the FabricPipelineUpgrade Tutorial.
 
 In this Tutorial, you will learn:
 1) how to prepare for an Upgrade;
@@ -14,7 +14,7 @@ You will need an ADF Workspace, and you will need to "navigate" to that Workspac
 You will need a Fabric Workspace, and you will need to "navigate" to that Workspace in Fabric UX.
 
 # Prepare to Upgrade
-See [Preparing your environment to Upgrade](https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-to-Upgrade).
+See [Preparing your environment to Upgrade](https://github.com/microsoft/FabricPipelineUpgrade/wiki/Preparing-your-environment-to-Upgrade).
 
 Keep the PowerShell window open; we'll be using it to perform the Upgrade.
 
@@ -27,7 +27,7 @@ In ADF Studio, create an ADF Pipeline and add a Wait Activity. You can name this
 This is a simple pipeline that will let us examine the steps with few complications.
 
 ## Export the simple ADF Pipeline
-See [How To: Export a Pipeline from ADF Studio](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio).
+See [How To: Export a Pipeline from ADF Studio](https://github.com/microsoft/FabricPipelineUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio).
 
 When you're done, you should have a file in your Downloads folder named "pipeline1_support_live.zip".
 
@@ -244,7 +244,7 @@ This second Upgrade will introduce a few new concepts:
 So, let's get to it.
 
 ## Create a Json Blob Copy Pipeline.
-The FabricUpgrader does not (yet!!!) support many different kinds of Datasets, so we'll stick to Azure Blob Storage LinkedServices and JSON Datasets.
+The FabricPipelineUpgrader does not (yet!!!) support many different kinds of Datasets, so we'll stick to Azure Blob Storage LinkedServices and JSON Datasets.
 
 In ADF Studio, create a Pipeline that copies a Json file from one folder in your Azure Blob Storage to another folder. The details _shouldn't_ matter.
 
