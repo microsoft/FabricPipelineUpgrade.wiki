@@ -1,10 +1,10 @@
-So, you would like to contribute to the FabricUpgrader. Good for you, hero protagonist!
+So, you would like to contribute to the FabricPipelineUpgrader. Good for you, hero protagonist!
 
 # Joining the team
 Send an email to adfupgrader@microsoft.com and request to become a Contributor.
 Include your github username.
 
-Clone this repository: `git clone https://github.com/microsoft/FabricUpgrade.git`
+Clone this repository: `git clone https://github.com/microsoft/FabricPipelineUpgrade.git`
 
 Open in Visual Studio 2022 the file at `<repo>\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule.sln`
 
@@ -13,12 +13,12 @@ Do at least walk through the [Tutorial](https://github.com/microsoft/FabricUpgra
 
 Read through [the design overview for Contributors](https://github.com/microsoft/FabricUpgrade/wiki/Design-overview-for-Contributors).
 
-If you _still_ want to contribute, then it's time to move on to [How To: Add an Upgrader](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Add-an-Upgrader).
+If you _still_ want to contribute, then it's time to move on to [How To: Add an Upgrader](https://github.com/microsoft/FabricPipelineUpgrade/wiki/How-To:-Add-an-Upgrader).
 
-Want to do more? Try [this](https://github.com/microsoft/FabricUpgrade/wiki/Bigger-Contributions-to-consider)!
+Want to do more? Try [this](https://github.com/microsoft/FabricPipelineUpgrade/wiki/Bigger-Contributions-to-consider)!
 
 
-# Publishing the FabricUpgrade PowerShell Module
+# Publishing the FabricPipelineUpgrade PowerShell Module
 Send an email to adfupgrader@microsoft.com to request an official build and publish.
 
 Such requests will be subject to a bit of scrutiny at first.
