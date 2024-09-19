@@ -1,9 +1,9 @@
 Welcome to the FabricUpgrade wiki!
 
-If you're new here, start with the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial).
+If you're new here, start with the [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricPipelineUpgrade-Tutorial).
 
-Here's a condensed version of the [instructions](https://github.com/microsoft/FabricUpgrade/wiki/Instructions).
+Here's a condensed version of the [instructions](https://github.com/microsoft/FabricPipelineUpgrade/wiki/Instructions).
 
-Check out which Activities and Datasets and LinkedServices are [supported](https://github.com/microsoft/FabricUpgrade/wiki/Supported-Functionality).
+Check out which Activities and Datasets and LinkedServices are [supported](https://github.com/microsoft/FabricPipelineUpgrade/wiki/Supported-Functionality).
 
-If you want to contribute, start [here](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Become-a-Contributor).
+If you want to contribute, start [here](https://github.com/microsoft/FabricPipelineUpgrade/wiki/How-To:-Become-a-Contributor).
