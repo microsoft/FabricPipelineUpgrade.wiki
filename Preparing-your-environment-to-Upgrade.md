@@ -13,11 +13,11 @@ and click on that. You may want to right-click and select "Run as administrator.
 
 In your PowerShell, type
 
-`Install-Module Microsoft.FabricUpgrade -Repository PSGallery -SkipPublisherCheck`
+`Install-Module Microsoft.FabricPipelineUpgrade -Repository PSGallery -SkipPublisherCheck`
 
 When that finishes, type
 
-`Import-Module Microsoft.FabricUpgrade`
+`Import-Module Microsoft.FabricPipelineUpgrade`
 
 If this complains about signing or such, type:
 
@@ -30,8 +30,9 @@ And try again.
 ## Check your installation
 In PowerShell, type
 
-`Get-Command -Module Microsoft.FabricUpgrade`
+`Get-Command -Module Microsoft.FabricPipelineUpgrade`
 
 and you should see:
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/7ca8f3d8-e893-430a-8c98-24c8d9939816)
+![command output](https://github.com/user-attachments/assets/640b7c9a-db8f-4938-bcae-a2689f2f4b9d)
+
