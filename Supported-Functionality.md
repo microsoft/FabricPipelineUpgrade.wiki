@@ -8,15 +8,13 @@ Global Configuration/Parameters are not supported.
 # Supported Datasets and LinkedServices
 ## Currently supported
 
-Blob - JSON and Binary formats.
+Blob - JSON, Delimited Text, and Binary formats.
 
 Azure SQL Database.
 
+ADLS Gen 2 - JSON, Delimited Text, and Binary formats.
+
 ## Highest priority to add
-
-Blob Delimited Text
-
-ADLS Gen 2
 
 Other Blob file formats (Avro, etc.)
 
@@ -34,9 +32,9 @@ Wait
 
 Web
 
-## Highest priority to add
-
 SetVariable
+
+## Highest priority to add
 
 Lookup
 
