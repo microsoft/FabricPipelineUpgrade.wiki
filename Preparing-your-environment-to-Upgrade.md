@@ -4,7 +4,7 @@ You need to have installed on your machine PowerShell 7.4.2 (or higher) for x64.
 
 If you do not have this installed, go here: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4 and follow the instructions you find there. I found this section: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4#installing-the-msi-package to be the most straightforward. Make sure that you select the x64 version.
 
-## Install and import the FabricUpgrade module.
+## Install and import the FabricPipelineUpgrade module.
 Open a PowerShell 7 (x64) shell: Click the "Search" and start typing "PowerShell 7" until you see:
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/8744d3fb-40d6-4e2c-88ac-563ab32ea4c9)
