@@ -2,7 +2,7 @@ This document is intended to provide a high-level design overview for Contributo
 
 The real design document is, of course, the code itself; this document should help you get started.
 
-Some parts of this document will make a _lot_ more sense after you have completed the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial), so please do that!
+Some parts of this document will make a _lot_ more sense after you have completed the [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricUpgrade-Tutorial), so please do that!
 
 # A quick note
 You might think to use the `[JsonTransformation]` attribute on some model classes. Unfortunately, this requires loading a NuGet package that is not immediately available to PowerShell. If you know how to fix this issue, consider contributing such a fix.
@@ -10,34 +10,34 @@ You might think to use the `[JsonTransformation]` attribute on some model classe
 # Building and trying the module
 After you have cloned the Repository (see [How To: Become a Contributor](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Become-a-Contributor) for instructions), then you can build the VS2002 solution in `<repository root>\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule\FabricUpgradePowerShellModule.sln`.
 
-Once you've built the module, you should see FabricUpgrade.dll in the ToPublish folder. If you want to import this module from your local build, you can directly import the DLL that you built. Right-click on the DLL and select "Copy as path". Then, in a PowerShell 7 (x64) window, type:
+Once you've built the module, you should see FabricPipelineUpgrade.dll in the ToPublish/Microsoft.FabricPipelineUpgrader folder. If you want to import this module from your local build, you can directly import the DLL that you built. Right-click on the DLL and select "Copy as path". Then, in a PowerShell 7 (x64) window, type:
 ```
-Import-Module <Ctrl+V to paste that path to FabricUpgrade.dll>
+Import-Module <Ctrl+V to paste that path to FabricPipelineUpgrade.dll>
 ```
 and hit Enter.
 
 To verify that all went well, in that PowerShell window, type:
 ```
-Get-Module FabricUpgrade
+Get-Module FabricPipelineUpgrade
 ```
 and hit Enter. You should see:
 ```
 ModuleType Version    PreRelease Name                                ExportedCommands
 ---------- -------    ---------- ----                                ----------------
-Binary     1.0.0.0               FabricUpgrade                       {Import-AdfSupportFile, ConvertTo-FabricResources…
+Binary     1.0.0.0               FabricPipelineUpgrade                       {Import-AdfSupportFile, ConvertTo-FabricResources…
 ```
 To further inspect the module, type
 ```
-Get-Command -Module FabricUpgrade
+Get-Command -Module FabricPipelineUpgrade
 ```
 and hit Enter. You should see:
 ```
 CommandType     Name                                               Version    Source
 -----------     ----                                               -------    ------
-Cmdlet          ConvertTo-FabricResources                          1.0.0.0    FabricUpgrade
-Cmdlet          Export-FabricResources                             1.0.0.0    FabricUpgrade
-Cmdlet          Import-AdfSupportFile                              1.0.0.0    FabricUpgrade
-Cmdlet          Import-FabricResolutions                           1.0.0.0    FabricUpgrade
+Cmdlet          ConvertTo-FabricResources                          1.0.0.0    FabricPipelineUpgrade
+Cmdlet          Export-FabricResources                             1.0.0.0    FabricPipelineUpgrade
+Cmdlet          Import-AdfSupportFile                              1.0.0.0    FabricPipelineUpgrade
+Cmdlet          Import-FabricResolutions                           1.0.0.0    FabricPipelineUpgrade
 ```
 
 # The General Structure
@@ -59,11 +59,11 @@ Each of these cmdlets examines the FabricUpgradeProgress produced by the previou
 ## The ExposedCommands
 The `ExposedCommands.cs` file includes the PowerShell cmdlets that are exposed by the FabricUpgrade PowerShell Module.
 
-The `ToPublish/Microsoft.FabricUpgrade.psd1` file has the same list of exposed commands.
+The `ToPublish/Microsoft.FabricPipelineUpgrade/Microsoft.FabricPipelineUpgrade.psd1` file has the same list of exposed commands.
 
 These cmdlets are absolutely standard cmdlets; there's nothing special here.
 
-The [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) and [Instructions](https://github.com/microsoft/FabricUpgrade/wiki/Instructions) show how these cmdlets work.
+The [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricUpgrade-Tutorial) and [Instructions](https://github.com/microsoft/FabricPipelineUpgrade/wiki/Instructions) show how these cmdlets work.
 
 ## The FabricUpgradeHandler
 Each cmdlet calls into a FabricUpgradeHandler method with its parameters. The code places the vast bulk of the work in the FabricUpgradeHandler in order to make the FabricUpgrader testable.
