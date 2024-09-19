@@ -1,4 +1,4 @@
-Welcome to the FabricUpgrade wiki!
+Welcome to the FabricPipelineUpgrade wiki!
 
 If you're new here, start with the [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricPipelineUpgrade-Tutorial).
 
