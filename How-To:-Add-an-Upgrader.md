@@ -34,7 +34,7 @@ It should be sufficient to add a "Convert" test; there are plenty of examples to
 1) Create an ADF Pipeline that includes the Activity or Dataset that you want to Upgrade.
 2) Please, give this Pipeline a very descriptive name, and try to maintain the current naming convention.
 3) Download the support file and move that file into the TestFiles/AdfSupportFiles folder.
-4) Make a copy of the ConvertEmptyPipeline.json test file and name the copy "Convert<your pipeline name>.json".
+4) Make a copy of the ConvertEmptyPipeline.json test file and name the copy "Convert[your pipeline name].json".
 5) Open your new test config file and replace the "adfSupportFile" field with the name of your support file.
 6) Go to the `ConvertToFabricPipeline_Test()` test and add a DataRow for your test config file.
 7) You can run the test now to verify that it fails.
