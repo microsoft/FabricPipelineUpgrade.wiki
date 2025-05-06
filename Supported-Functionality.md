@@ -14,6 +14,8 @@ Azure SQL Database.
 
 ADLS Gen 2 - JSON, Delimited Text, and Binary formats.
 
+Azure Function - Function app URL
+
 ## Highest priority to add
 
 Other Blob file formats (Avro, etc.)
@@ -34,12 +36,15 @@ Web
 
 SetVariable
 
-## Highest priority to add
+Azure Function
+
+ForEach
 
 Lookup
 
+Switch
+
 SqlServerStoredProcedure
 
-GetMetadata
 
-ForEach
+
