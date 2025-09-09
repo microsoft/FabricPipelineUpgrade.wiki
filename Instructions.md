@@ -1,6 +1,6 @@
 # How to upgrade an ADF Pipeline
 ## Start with the Tutorial!
-If this is your first Upgrade, check out the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial).
+If this is your first Upgrade, check out the [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricPipelineUpgrade-Tutorial).
 
 ## Prepare your environment
 See [Prepare your environment to Upgrade](https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-to-Upgrade).
