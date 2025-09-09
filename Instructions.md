@@ -5,9 +5,6 @@ If this is your first Upgrade, do consider enjoying the [Tutorial](https://githu
 ## Prepare your environment
 See [Prepare your environment to Upgrade](https://github.com/microsoft/FabricUpgrade/wiki/Preparing-your-environment-to-Upgrade).
 
-## Export the pipeline from ADF
-See [How To: Export a Pipeline from ADF Studio](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio).
-
 ## Collect useful information from your Fabric workspace
 You're going to need to collect a bunch of random gibberish for use later, so open a blank text document.
 You'll be copying some information from your workspace into this document.
@@ -25,26 +22,39 @@ See [How To: Find your Fabric Workspace ID](https://github.com/microsoft/FabricU
 
 Paste your Fabric Workspace ID into your blank text document.
 
-### Get an Access Token
-See [How To: Get a Fabric Access Token](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token).
+## Sign In to Azure and Establish Context
+If you haven't already logged in, Run the following commands in your PowerShell window to authenticate your session with Azure and set the subscription and tenant for subsequent Az cmdlets:
+```
+Add-AzAccount 
+Select-AzSubscription -SubscriptionId <your subscription ID>
+```
 
-Paste this Access Token value into your blank text document.
+## Retrieve Azure Resource Manager Token (used by ADF) and Fabric Access Tokens via Azure CLI 
+```
+$token = az account get-access-token --resource "https://management.azure.com/" --query accessToken -o tsv
+$fabricToken = az account get-access-token --resource "https://analysis.windows.net/powerbi/api" --query accessToken -o tsv
+```
 
 Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat these steps.
 
 ## It's time to Upgrade
-Go to the folder where you left your support file, right-click on the file, and select "Copy as path".
-Copy that into your blank text document.
-
+If you want to upgrade all the resources within your ADF all at once, Run this command
+```
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -AdfToken $token
+```
+If you want to selectively upgrade pipelines within a data factory, you need to chain the pipeline names with -PipelineName as shown below:
+```
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token
+```
 Now, you're ready to Upgrade!
 
 1) In your PowerShell window, type
 ```
-Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricToken
 ```
 2) If you need to include "Resolutions," (covered in the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) and discussed below), then you can type
 ```
-Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricToken
 ```
 3) If your Region is `prod`, then you can omit that parameter; `prod` is the default value.
 4) Ta da.
