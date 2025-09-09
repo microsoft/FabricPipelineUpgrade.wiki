@@ -1,10 +1,10 @@
 This is the FabricPipelineUpgrade Tutorial.
 
 In this Tutorial, you will learn:
-1) how to prepare for an Upgrade;
-2) how to Upgrade an ADF Pipeline to a Fabric Pipeline;
-3) what each of the Upgrade steps do;
-4) how to interpret and handle any Alerts.
+1) How to prepare for an Upgrade;
+2) How to Upgrade an ADF Pipeline to a Fabric Pipeline;
+3) What each of the Upgrade steps do;
+4) How to interpret and handle any Alerts.
 
 # Prerequisites
 Before you begin, you will need some workspaces. This document does _not_ describe how to make or find these workspaces.
@@ -24,21 +24,24 @@ In ADF Studio, create an ADF Pipeline and add a Wait Activity. You can name this
 
 **NOTE: If your Fabric Workspace already has a Pipeline named "pipeline1", then you will need to use a different name!**
 
-This is a simple pipeline that will let us examine the steps with few complications.
+This is a simple pipeline that will let us examine the steps easily.
 
-## Export the simple ADF Pipeline
-See [How To: Export a Pipeline from ADF Studio](https://github.com/microsoft/FabricPipelineUpgrade/wiki/How-To:-Export-a-Pipeline-from-ADF-Studio).
 
-When you're done, you should have a file in your Downloads folder named "pipeline1_support_live.zip".
-
-You can open this ZIP file and see what's inside: there are a few support files, like `diagnostic.json`, and a folder named `pipeline`. Inside the `pipeline` folder is a file named `pipeline1.json` which contains the JSON string for your Pipeline.
-
-Right-click on pipeline1_support_live.zip and select "Copy as path."
-
+## Sign In to Azure and Establish Context
+If you haven't already logged in, Run the following commands in your PowerShell window to authenticate your session with Azure and set the subscription and tenant for subsequent Az cmdlets:
+```
+Add-AzAccount 
+Select-AzSubscription -SubscriptionId <your subscription ID>
+```
+## Acquire ADF Access Token with PowerShell
+``` 
+$token = az account get-access-token --resource "https://management.azure.com/" --query accessToken -o tsv
+```
 ## Import the simple ADF Pipeline
+The import process can import all ADF resources in a factory if you do not use the -PipelineName  <your Pipeline Name> in the command. To keep it simple let us consider importing a single pipeline within the factory.
 In the PowerShell window, type
 ```
-Import-AdfSupportFile -sf <Ctrl-V to paste the path to your support file>
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token
 ```
 and hit Enter.
 
@@ -50,7 +53,7 @@ This command unzips the support file into a JSON object and creates the first "U
   "result": {
     "importedResources": {
       "type": "AdfSupportFile",
-      "adfName": "datafactoryqaaogpkbmturm",
+      "adfName": "testdatafactory,
       "pipelines": {
         "pipeline1": {
           "name": "pipeline1",
@@ -88,39 +91,15 @@ The third element is a `result`. The contents of `result` will differ, but it wi
 
 The fourth element is `resolutions`. We'll get to that later...
 
-## Side Quest: Let's make an Alert!
-While we're here, we can see what an Alert looks like.
 
-In your PowerShell window, type:
-```
-Import-AdfSupportFile -sf "C:\NoSuch.zip"
-```
-and hit Enter.
-
-Now, you should see:
-```
-{
-  "state": "Failed",
-  "alerts": [
-    {
-      "severity": "Permanent",
-      "details": "Failed to load Support File 'C:\\NoSuch.zip'."
-    }
-  ],
-  "result": {},
-  "resolutions": []
-}
-```
-whose meaning should be _pretty_ _obvious_.
-
-## Convert your ADF Support File to a Fabric Pipeline
+## Convert your ADF Pipeline to a Fabric Pipeline
 Anyway, back to business.
 
-Hit the up-arrow until you get back to the `Import-AdfSupportFile` command that worked.
+Hit the up-arrow until you get back to the `Import-AdfFactory` command that worked.
 
 Now, append to that string the `ConvertTo-FabricResources` command, so that your command looks like this (don't forget the `|` to chain these commands):
 ```
-Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name>  -AdfToken $token | ConvertTo-FabricResources
 ```
 and hit Enter.
 
@@ -189,12 +168,11 @@ Paste your Fabric Workspace ID into your text document.
 
 **Note that, as long as you are using this Fabric Workspace, its ID won't change, so you don't need to do this again.**
 
-### Get an Access Token
-See [How To: Get a Fabric Access Token](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Get-a-Fabric-Access-Token).
-
-Paste this Access Token value into your text document.
-
-**Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat this step.**
+### Acquire your Fabric Access Token
+```
+$fabricToken = az account get-access-token --resource "https://analysis.windows.net/powerbi/api" --query accessToken -o tsv
+```
+**Note that your Access Token will expire after an hour or so; when it does so, you'll need to acquire access token again.
 
 (You will know that your Access Token has expired because the response from `Export-FabricResources` will tell you!)
 
@@ -205,10 +183,9 @@ Also, you can easily update the Access Token in this text document anytime you n
 
 In your text document, collate all the information into the following form:
 ```
-Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
-```
 
-(Oh! A quick side note. The -Token parameter is mandatory, so you might think that you can enter it when PowerShell prompts you for it. Alas, no. There is a bug in PowerShell that limits the number of characters you can enter that way, and that limit is a wee bit shorter than some Access Tokens).
+Import-AdfFactory -SubscriptionId <your Subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Data Factory Name> -PipelineName  "pipeline1" | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <fabricToken>
+```
 
 Now, copy your command from the text document into your PowerShell window, and hit Enter.
 
@@ -232,7 +209,7 @@ You should see the following response in PowerShell:
     }
   }
 ``` 
-So, that worked, and the `exportedFabricResources` includes one DataPipeline named "pipeline1," and you can see its ID.
+So, that worked, and the `exportedFabricResources` includes one Pipeline named "pipeline1," and you can see its ID.
 
 Now, take a look at your Fabric Workspace in Fabric UX. You may need to hit refresh to get the latest list of Pipelines. That list of Pipelines (drumroll) now contains "pipeline1." If you open that Pipeline, you will see exactly what you expect.
 
@@ -255,19 +232,15 @@ The process of exporting the ADF Pipeline remains the same.
 
 This time, though, if you look in the ZIP file, you will see some Datasets and some LinkedServices.
 
-## Import the ADF Support File
-The process of importing the ADF Support File into FabricUpgrader remains the same.
 
-Again, you will see a lot more stuff in the output from `Import-AdfSupportFile`.
-
-## Convert your ADF Support File to a Fabric Pipeline
-Just like before, `Import-AdfSupportFile ... | ConvertTo-FabricResources`.
+## Convert your ADF Pipeline to a Fabric Pipeline
+Just like before, `Import-AdfFactory ... | ConvertTo-FabricResources`.
 
 If you intend to be a Contributor, please read the next section. Otherwise, just jump down to the Export step, below.
 
 Let's take a look at some new things that have appeared in the output. These details won't matter much to a User of this product, but a Contributor should pay a bit of attention here.
 
-First, note that there are _two_ `exportableFabricResources`: one for a Connection, and one for a DataPipeline. We've seen a DataPipeline in the previous lesson, but there's a bit more in it than there was before.
+First, note that there are _two_ `exportableFabricResources`: one for a Connection, and one for a Pipeline. We've seen a Pipeline in the previous lesson, but there's a bit more in it than there was before.
 
 In the Connection, you should see something like this:
 ```
@@ -296,9 +269,10 @@ In the Connection, you should see something like this:
   }
 }
 ```
+
 The `resolve` step basically says, "Find a GUID from somewhere (we'll discuss this in just a minute) and stick it into the `id` field of this exportable Resource." Note that the `id` field in the `export` is just all zeros (the "empty" GUID) for now. This `resolve` step also includes the "hint" that the Export phase will generate if the Exporter cannot complete this step.
 
-If you look at the DataPipeline, you will see something similar:
+If you look at the Pipeline, you will see something similar:
 ```
 "resolve": [
   {
@@ -320,7 +294,7 @@ What's going on here? Simply put, the Upgrade step cannot possibly know the Fabr
 In order for this to work, the Exporter needs to create its resources in the right order: if A depends on B, then B needs to be created first. Guess what? These resources are in exactly that order!
 
 ## Export the Fabric Pipeline (attempt 1)
-If you need to refresh your Access Token, do so now.
+If you need to refresh your Access Tokens, do so now.
 
 Do the same steps that you performed in the previous lesson.
 
@@ -350,7 +324,7 @@ Oh. That didn't work! This time, the `Import | Convert | Export` command returne
 ```
 (If you read the end of the last step, you may recognize that `connectionHint`).
 
-From the error message, we need to "add [a connection's] ID to your resolutions." Whatever that means. (Don't worry; I'll tell you what it means).
+From the error message, we need to "add [a connection's] ID to your resolutions." Whatever that means. (Don't worry; We'll tell you what it means).
 
 ## What went wrong?
 The FabricUpgrader does not know how to create Fabric Connections. You, dear user, must help the FabricUpgrader by manually constructing a Fabric Connection and then telling FabricUpgrader when to use this Connection.
@@ -416,8 +390,10 @@ You may run the `Import-FabricResolutions` cmdlet any time in the command chain 
 ## Export the Fabric Pipeline (this one will work)
 If you are keeping your command in a text document, update it by inserting an `Import-FabricResolutions` step between `Convert` and `Export`:
 ```
-Import-AdfSupportFile -sf "<path to your support file>" | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+Import-AdfFactory -SubscriptionId <your Subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Data Factory Name> -PipelineName  "pipeline1"| ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token <token>
+
 ```
+
 If you need to refresh your Access Token, do so now.
 
 As mentioned earlier, you can insert the `Import-FabricResolutions` step anywhere in this chain before the `Export-FabricResources` step; the Resolutions are passed through all later steps (assuming those later steps work).
