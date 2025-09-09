@@ -29,35 +29,35 @@ Add-AzAccount
 Select-AzSubscription -SubscriptionId <your subscription ID>
 ```
 
-## Retrieve Azure Resource Manager Token (used by ADF) and Fabric Access Tokens via Azure CLI 
+## Retrieve Azure Resource Manager Token (used by ADF) and Fabric Access Token
 ```
-$token = az account get-access-token --resource "https://management.azure.com/" --query accessToken -o tsv
-$fabricToken = az account get-access-token --resource "https://analysis.windows.net/powerbi/api" --query accessToken -o tsv
+$adfSecureToken = (Get-AzAccessToken -ResourceUrl "https://management.azure.com/").Token
+$fabricSecureToken = (Get-AzAccessToken -ResourceUrl "https://analysis.windows.net/powerbi/api").Token
 ```
 
-Note that this Access Token will expire after an hour or so; when it does so, you'll need to repeat these steps.
+Note that the Access Tokens will expire after an hour or so; when they do, you'll need to repeat these steps.
 
 ## It's time to Upgrade
 If you want to upgrade all the resources within your ADF all at once, Run this command
 ```
-Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -AdfToken $token
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -AdfToken $adfSecureToken
 ```
-If you want to selectively upgrade pipelines within a data factory, you need to chain the pipeline names with -PipelineName as shown below:
+If you want to selectively upgrade a pipeline within a data factory, you need to chain the command with -PipelineName as shown below:
 ```
-Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName <your Pipeline Name> -AdfToken $adfSecureToken
 ```
 Now, you're ready to Upgrade!
 
 1) In your PowerShell window, type
 ```
-Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricToken
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $adfSecureToken| ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricSecureToken
 ```
 2) If you need to include "Resolutions," (covered in the [Tutorial](https://github.com/microsoft/FabricUpgrade/wiki/The-FabricUpgrade-Tutorial) and discussed below), then you can type
 ```
-Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricToken
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $adfSecureToken | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricSecureToken
 ```
 3) If your Region is `prod`, then you can omit that parameter; `prod` is the default value.
-4) Ta da.
+4) Ta da!
 
 The Fabric Upgrade fails, then the object returned from the PowerShell command will show you the reason.
 The "details" in the response should be helpful.
