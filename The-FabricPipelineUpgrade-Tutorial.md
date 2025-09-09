@@ -33,19 +33,19 @@ If you haven't already logged in, Run the following commands in your PowerShell 
 Add-AzAccount 
 Select-AzSubscription -SubscriptionId <your subscription ID>
 ```
-## Retrieve Azure Resource Manager Token (used by ADF) via Azure CLI 
+## Retrieve and store ADF Azure Resource Manager Token for the session
 ``` 
-$token = az account get-access-token --resource "https://management.azure.com/" --query accessToken -o tsv
+$adfSecureToken = (Get-AzAccessToken -ResourceUrl "[https://management.azure.com/").Token](https://management.azure.com/%22).Token)
 ```
-## Import the simple ADF Pipeline
+## Import a simple ADF Pipeline
 The import process can import all ADF resources in a factory if you do not use the -PipelineName  <your Pipeline Name> in the command. To keep it simple let us consider importing a single pipeline within the factory.
 In the PowerShell window, type
 ```
-Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName <your Pipeline Name> -AdfToken $adfSecureToken
 ```
 and hit Enter.
 
-This command unzips the support file into a JSON object and creates the first "Upgrade Progress."
+This command unzips the pipeline into a JSON object and creates the first "Upgrade Progress."
 ```
 {
   "state": "Succeeded",
@@ -69,8 +69,14 @@ This command unzips the support file into a JSON object and creates the first "U
                 }
               }
             ],
-            "annotations": []
-          }
+            ],
+            "policy": {
+              "elapsedTimeMetric": {}
+            },
+            "annotations": [],
+            "lastPublishTime": "2025-09-09T02:46:36Z"
+          },
+          "etag": "0d029ff9-0000-0100-0000-68bf950c0000"
         }
       },
       "datasets": {},
@@ -99,7 +105,7 @@ Hit the up-arrow until you get back to the `Import-AdfFactory` command that work
 
 Now, append to that string the `ConvertTo-FabricResources` command, so that your command looks like this (don't forget the `|` to chain these commands):
 ```
-Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $token | ConvertTo-FabricResources
+Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $adfSecureToken | ConvertTo-FabricResources
 ```
 and hit Enter.
 
@@ -170,21 +176,19 @@ Paste your Fabric Workspace ID into your text document.
 
 ### Acquire your Fabric Access Token
 ```
-$fabricToken = az account get-access-token --resource "https://analysis.windows.net/powerbi/api" --query accessToken -o tsv
+$fabricSecureToken = (Get-AzAccessToken -ResourceUrl "https://analysis.windows.net/powerbi/api").Token
 ```
-**Note that your Access Token will expire after an hour or so; when it does so, you'll need to acquire access token again.
+**Note that your Access Tokens will expire after an hour or so; when it does so, you'll need to acquire access tokens again.
 
 (You will know that your Access Token has expired because the response from `Export-FabricResources` will tell you!)
 
 ## Export the Fabric Pipeline
 I recommend that you use that text document to hold your PowerShell command. That way, you can just copy and paste whenever you need to.
 
-Also, you can easily update the Access Token in this text document anytime you need a new one.
-
 In your text document, collate all the information into the following form:
 ```
 
-Import-AdfFactory -SubscriptionId <your Subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Data Factory Name> -PipelineName  "pipeline1" -AdfToken $token | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricToken
+Import-AdfFactory -SubscriptionId <your Subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Data Factory Name> -PipelineName  "pipeline1" -AdfToken $adfSecureToken | ConvertTo-FabricResources | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricSecureToken
 ```
 
 Now, copy your command from the text document into your PowerShell window, and hit Enter.
@@ -390,7 +394,7 @@ You may run the `Import-FabricResolutions` cmdlet any time in the command chain 
 ## Export the Fabric Pipeline (this one will work)
 If you are keeping your command in a text document, update it by inserting an `Import-FabricResolutions` step between `Convert` and `Export`:
 ```
-Import-AdfFactory -SubscriptionId <your Subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Data Factory Name> -PipelineName  "pipeline1" -AdfToken $token | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabrictoken
+Import-AdfFactory -SubscriptionId <your Subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Data Factory Name> -PipelineName  "pipeline1" -AdfToken $adfSecureToken | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricSecureToken
 
 ```
 
