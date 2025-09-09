@@ -54,11 +54,11 @@ Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <you
 If your region is prod, you can skip the -Region parameter
 
 ## Map your ADF Linked Services to Fabric Connections
-Refer to the [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricPipelineUpgrade-Tutorial) for further details.
-Run
+
 ```
 Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $adfSecureToken | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricSecureToken
 ```
+Refer to the [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricPipelineUpgrade-Tutorial) for further details.
 
 If the upgrade fails, the PowerShell response will show the reason in the details section.
 (For Resolutions failure, see the section below).
