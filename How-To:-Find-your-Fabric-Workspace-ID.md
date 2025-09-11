@@ -1,34 +1,32 @@
-You will need your Fabric Workspace ID in order to Upgrade a Pipeline.
+# Upgrading a Pipeline? You’ll Need Your Fabric Workspace ID
 
-If you have selected the "My Workspace" workspace, then you will need to work pretty hard to get your workspace ID.
+Before upgrading a pipeline in Microsoft Fabric, make sure you have your **Workspace ID** ready. The steps vary depending on whether you're using **My Workspace** or another workspace.
 
-See a little further down for the fun.
 
-# Find your workspace ID - Not "My Workspace"
-1) In the browser, open Fabric UX, and navigate to the Data Factory "experience" for your Workspace.
-2) You should see this icon in the lower left corner of your browser window:
+## Find Your Workspace ID (Not "My Workspace")
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/38b9fb7e-8547-43ae-ba6a-20a2b4e4780a)
+If you're working in a Fabric Workspace other than "My Workspace":
 
-3) If you have made or are using a Fabric Workspace that is _not_ "My Workspace", then the URL will include `.../groups/{GUID}/...`.
-4) That GUID is your workspace ID.
+1. Open **Fabric UX** in your browser and navigate to the **Data Factory** experience for your workspace.
+2. Look for this icon in the lower-left corner of the window:  
+   ![Workspace Icon](https://github.com/microsoft/FabricUpgrade/assets/85350198/38b9fb7e-8547-43ae-ba6a-20a2b4e4780a)
 
-# Find your workspace ID for "My Workspace"
-If you are using "My Workspace," then there are a few ways you can find your Workspace ID.
+3. Your browser URL will include a segment like `/groups/{GUID}/`.
+4. That **GUID** is your **Workspace ID**.
+---
+## Find Your Workspace ID for "My Workspace"
 
-I will describe one; there are lots of other, even more unwieldy, ways to do this.
+If you're using **My Workspace**, follow these steps:
 
-1) In the browser, open Fabric UX, and navigate to the Data Factory "experience." You should see this icon in the lower left corner of your browser window:
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/38b9fb7e-8547-43ae-ba6a-20a2b4e4780a)
-2) Press F12 to open the developer pane in the browser.
-3) Select the "Network" tab.
-4) In the Filter field, enter `metadata/artifacts -visit method:GET`.
-5) Click on one of your Pipelines in the Workspace.
-6) When the Pipeline opens, you should see only a few entries in the traffic. They will appear to be just GUIDs.
-7) Select one of those items, and select the Response tab.
-8) In the Response pane, you will see a property named "folderObjectId".
-9) That's your Workspace ID.
-
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/886b9984-df93-45f6-acd7-c74179599773)
-
-If there's a better way to do this, let me know!
+1. Open **Fabric UX** and go to the **Data Factory** experience.
+2. Press **F12** to open the browser’s developer tools.
+3. Select the **Network** tab.
+4. In the filter field, enter:  
+   `metadata/artifacts`  
+   *(Make sure the method is GET)*
+5. Click on one of your pipelines.
+6. Once the pipeline loads, you’ll see a few network entries—mostly GUIDs.
+7. Select one of those entries and open the **Response** tab.
+8. Look for the property named `folderObjectId`.
+9. That’s your **Workspace ID**.  
+   ![Developer Tools Response](https://github.com/microsoft/FabricUpgrade/assets/85350198/886b9984-df93-45f6-acd7-c74179599773)
