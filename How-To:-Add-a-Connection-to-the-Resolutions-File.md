@@ -1,32 +1,49 @@
-The FabricUpgrader cannot (currently) upgrade an ADF LinkedService to a Fabric Connection.
-Therefore, you will need to help by making the Fabric Connection(s) yourself and telling the FabricUpgrader which Fabric Connection it should use to replace which ADF LinkedService.
 
-Please make sure that the Fabric Connection can access the expected resources.
+The FabricUpgrader can’t upgrade an ADF **LinkedService** to a Fabric **Connection** on its own.  
+You’ll need to:
 
-To do this, you will need to create a `Resolutions.json` file (you can name this whatever strikes your fancy).
+1. Create the Fabric Connection(s) yourself.
+2. Tell FabricUpgrader which Connection replaces each LinkedService.
+3. Make sure the Fabric Connection can access the expected resources before you run the upgrade.
 
-The contents of your Resolutions.json file will look like this:
+---
+
+Let's call this file for ADF LinkedServices to Fabric Connection IDs mapping as **Resolutions.json.**
+
+### Steps:
+1. Create a file named `Resolutions.json`.
+2. Add an array of **Resolution** objects.
+3. Each object must include:
+   - `type`: Usually LinkedServiceToConnectionId
+   - `key`: The name of the ADF LinkedService.
+   - `value`: The GUID of the Fabric Connection.
+
+### Basic Format
 ```
 [
-   {
-      "type": "LinkedServiceToConnectionId",
-      "key": "<ADF LinkedService Name>",
-      "value": "<Fabric Connection Id>"
-   },
-   ...
+  {
+    "type": "LinkedServiceToConnectionId",
+    "key": "<ADF LinkedService Name>",
+    "value": "<Fabric Connection ID>"
+  }
 ]
+
 ```
+## When to use other Resolution types
+Depending on the activities in your ADF pipeline, you might add more mappings:
 
-Note that this is an array of Resolution objects, and each object must include the `type`, `key`, and `value` fields.
-The `type` will typically be `"LinkedServiceToConnectionId"`. The `key` is the name of the **ADF** LinkedService. The `value` is the GUID of the **Fabric** Connection.
+#### ExecutePipeline activity
+Use: CredentialConnectionId (see tool guidance for the exact format your scenario requires).
 
-Other `type`s can appear in a Resolution item.
-1) If you are Upgrading an ADF Pipeline with an ExecutePipeline Activity, then you will need a `CredentialConnectionId` Resolution (see below).
-2) If you are Upgrading an ADF Pipeline with a Web or WebHook Activity, then you will need a `UrlHostToConnectionId` Resolution (see below).
+#### Web or WebHook activity
+Use: UrlHostToConnectionId.
 
-If you have a Fabric Connection, and you would like to use that in an Upgraded Pipeline, then you will need to add that Connection's ID to the Resolutions file for the Upgrader.
+#### Have an existing Fabric Connection in an upgraded pipeline
+Add that Connection’s ID to your Resolutions.json so the Upgrader can reference it.
 
-You _probably_ wound up here because an Alert told you to add a Resolution. Luckily for you, that same Alert told you what kind of Connection to make, and even provided to you a "template" for adding a new Resolution to your Resolutions file.
+---
+## Example alert and how to use it
+You likely found this page because an Alert asked you to add a Resolution. That Alert also tells you what kind of Connection to create and gives you a template:
 ```
  {
     "state": "Failed",
@@ -35,12 +52,12 @@ You _probably_ wound up here because an Alert told you to add a Resolution. Luck
         "severity": "RequiresUserAction",
         "details": "Please use the hint and template to create/find a new connection and add its ID to your resolutions.",
         "connectionHint": {
-          "linkedServiceName": "rodenkewsql",
+          "linkedServiceName": "mysqlls",
           "connectionType": "AzureSqlDatabase",
-          "datasource": "rodenkew-sql-server.database.windows.net",
+          "datasource": "my-sql-server.database.windows.net",
           "template": {
             "type": "LinkedServiceToConnectionId",
-            "key": "rodenkewsql",
+            "key": "mysqlls",
             "value": "<Fabric Connection ID>"
           }
         }
@@ -50,49 +67,57 @@ You _probably_ wound up here because an Alert told you to add a Resolution. Luck
     "result": {}
   }
 ```
+### What action should you take:
 
-First, you will need to get the Fabric Connection ID.
+Create or find a Fabric Connection of type AzureSqlDatabase that points to
+* my-sql-server.database.windows.net.
+* Copy that Connection’s ID.
+* Add a Resolution to your Resolutions.json using the template, replacing <Fabric Connection ID> with the actual GUID.
 
-Then, you will need to add a Resolution item to your Resolutions file, to tell FabricUpgrade Connection to use when replacing which LinkedService.
 
 # Get the GUID for your connection
-1) Open your Data Factory Workspace in Fabric UX.
-2) Click on the "gear" in the upper right and select "Manage connections and gateways."
+1. Open your Data Factory workspace in Fabric.
+1. Select the gear icon in the upper-right corner, then choose Manage connections and gateways.
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/8cb5514f-5da7-44d0-9b8e-e39d2c0da621)
+<img width="400" height="878" alt="Workspace_Settings" src="https://github.com/user-attachments/assets/b35c694c-7031-4b04-a0fb-0920eb78503b" />
 
-3) If you don't see this menu item, then you need to click on the _other_ gear.
-4) Create a new connection, if you need to do so. Inspect the `connectionHint` for information about the type of Connection to create, and the data source to use.
-5) Hover over your connection. Three dots will appear:
+1. If needed, create a new connection. Use the connectionHint in your alert to check the connection type and data source.
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/22c3cb28-1988-4e01-af7c-e928d8408d24)
+<img width="1105" height="520" alt="Create_new_connection" src="https://github.com/user-attachments/assets/ff7ce6c7-8b3a-4f5f-9c16-2a6c2b91ae48" />
 
-5) Click the three dots and select "Settings" from the popup menu:
+1.  Hover over your connection. Three dots will appear:
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/1d06afc0-6e5e-4a05-a7a8-5615b94cef9c)
+1. Click the three dots and select "Settings" from the popup menu:
 
-6) From the popup pane, copy the "Connection ID":
+<img width="1043" height="273" alt="Connection_Settings" src="https://github.com/user-attachments/assets/1956cc4e-05ad-464d-b6aa-4a7fc1cb6ba1" />
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/3be85c25-c65f-491e-a88c-7dbb787d17a5)
+1.  From the popup pane, copy the "Connection ID":
+
+<img width="490" height="616" alt="Copy_ConnectionID" src="https://github.com/user-attachments/assets/7fb3c1c0-350a-452e-9c67-9b0e411e1b32" />
+
 
 # Add this Connection to your Resolutions file
 
-In the Alert that brought you here, there is a "template" property:
+Your alert includes a template property like this:
 ```
           "template": {
             "type": "LinkedServiceToConnectionId",
-            "key": "rodenkewsql",
+            "key": "mysqlls",
             "value": "<Fabric Connection ID>"
           }
 ```
-Copy that template (not the word "template;" just everything after it in the braces), replace `<Fabric Connection ID>` with, of course, your Fabric Connection ID, and add that new Resolution item to your Resolutions file.
+Do this:
+
+1. Copy everything inside the braces (not the word template).
+1. Replace <Fabric Connection ID> with your actual GUID.
+1. Add the object to your Resolutions.json file.
 ```
 [
    ...,
    {
       "type": "LinkedServiceToConnectionId",
-      "key": "rodenkewsql",
-      "value": "f1ea9d46-85dc-4eb7-b3d4-53bbe9db10f7"
+      "key": "mysqlls",
+      "value": "f1ea9d46-85dc-4eb7-b3d4-xxxxxxxx"
    }
 ]
 ```
