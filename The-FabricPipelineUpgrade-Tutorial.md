@@ -35,7 +35,7 @@ Select-AzSubscription -SubscriptionId <your subscription ID>
 ```
 ## Retrieve and store ADF Azure Resource Manager Token for the session
 ``` 
-$adfSecureToken = (Get-AzAccessToken -ResourceUrl "[https://management.azure.com/").Token](https://management.azure.com/%22).Token)
+$adfSecureToken = (Get-AzAccessToken -ResourceUrl "https://management.azure.com/").Token
 ```
 ## Import a simple ADF Pipeline
 The import process can import all ADF resources in a factory if you do not use the -PipelineName  <your Pipeline Name> in the command. To keep it simple let us consider importing a single pipeline within the factory.
