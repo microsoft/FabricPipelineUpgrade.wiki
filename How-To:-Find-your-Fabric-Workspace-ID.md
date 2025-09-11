@@ -29,4 +29,5 @@ If you're using **My Workspace**, follow these steps:
 7. Select one of those entries and open the **Response** tab.
 8. Look for the property named `folderObjectId`.
 9. That’s your **Workspace ID**.  
-   ![Developer Tools Response](https://github.com/microsoft/FabricUpgrade/assets/85350198/886b9984-df93-45f6-acd7-c74179599773)
+
+![MyWorkspace_Get_WorkspaceID](https://github.com/user-attachments/assets/9fa47f77-f66d-4729-9320-dbab00205270)
