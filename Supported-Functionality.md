@@ -1,50 +1,32 @@
+
 # Unsupported Functionality
-If an Activity does not exist in Fabric, then the Fabric Upgrader does not support its Upgrade.
+If an Activity isn’t available in Fabric, the Fabric Upgrader can’t upgrade it.
 
-Global Configuration/Parameters are not supported.
+Global configuration and parameters aren’t supported.
 
-`pipeline().Pipeline` is not (yet) a supported pipeline property.
+`pipeline().Pipeline` isn’t supported yet.
 
-# Supported Datasets and LinkedServices
-## Currently supported
+# Supported Datasets and Linked Services
+## Currently Supported
+- Blob: JSON, Delimited Text, and Binary formats
+- Azure SQL Database
+- ADLS Gen2: JSON, Delimited Text, and Binary formats
+- Azure Function: Function app URL
 
-Blob - JSON, Delimited Text, and Binary formats.
+## Next in Priority
+- Other Blob file formats (Avro, etc.)
+- SQL Server (non-Azure)
 
-Azure SQL Database.
-
-ADLS Gen 2 - JSON, Delimited Text, and Binary formats.
-
-Azure Function - Function app URL
-
-## Highest priority to add
-
-Other Blob file formats (Avro, etc.)
-
-SQL Server (not Azure)
 # Supported Activities
-## Currently supported
-
-CopyActivity for the supported Datasets
-
-ExecutePipeline (is converted to the Fabric InvokePipeline Activity)
-
-IfCondition
-
-Wait
-
-Web
-
-SetVariable
-
-Azure Function
-
-ForEach
-
-Lookup
-
-Switch
-
-SqlServerStoredProcedure
-
-
-
+## Currently Supported
+- CopyActivity for supported datasets
+- ExecutePipeline (converted to Fabric InvokePipeline Activity)
+- IfCondition
+- Wait
+- Web
+- SetVariable
+- Azure Function
+- ForEach
+- Lookup
+- Switch
+- SqlServerStoredProcedure
