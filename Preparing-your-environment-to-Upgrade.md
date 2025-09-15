@@ -40,5 +40,6 @@ To confirm everything is set up correctly, run:
 ```
 Get-Command -Module Microsoft.FabricPipelineUpgrade
 ```
-You should see output similar to this:
-<img width="1365" height="255" alt="ImportModuleVersion" src="https://github.com/user-attachments/assets/143de2a6-1598-40b9-8def-e87b326ac086" />
+You should see output similar to this. Version number would be based on the latest published version:
+<img width="1099" height="216" alt="VerifyPSInstallation" src="https://github.com/user-attachments/assets/808de11f-9c3e-46bb-974b-675d73cbe1af" />
+
