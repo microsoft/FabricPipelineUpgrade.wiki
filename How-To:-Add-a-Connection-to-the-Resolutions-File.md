@@ -3,17 +3,16 @@ The FabricUpgrader can’t upgrade an ADF **LinkedService** to a Fabric **Connec
 You’ll need to:
 
 1. Create the Fabric Connection(s) yourself.
-2. Tell FabricUpgrader which Connection replaces each LinkedService.
-3. Make sure the Fabric Connection can access the expected resources before you run the upgrade.
+1. Tell FabricUpgrader which Connection replaces each LinkedService.
+1. Make sure the Fabric Connection can access the expected resources before you run the upgrade.
 
 ---
 
-Let's call this file for ADF LinkedServices to Fabric Connection IDs mapping as **Resolutions.json.**
+For this mapping, let's create a file named **Resolutions.json.**
 
 ## Steps:
-1. Create a file named `Resolutions.json`.
-2. Add an array of **Resolution** objects.
-3. Each object must include:
+1. Add an array of **Resolution** objects.
+1. Each object must include:
    - `type`: Usually LinkedServiceToConnectionId
    - `key`: The name of the ADF LinkedService.
    - `value`: The GUID of the Fabric Connection.
@@ -93,7 +92,7 @@ Create or find a Fabric Connection of type AzureSqlDatabase that points to
 
 1.  From the popup pane, copy the "Connection ID":
 
-<img width="490" height="616" alt="Copy_ConnectionID" src="https://github.com/user-attachments/assets/7fb3c1c0-350a-452e-9c67-9b0e411e1b32" />
+<img width="490" height="616" alt="Copy_ConnectionID" src="https://github.com/user-attachments/assets/0650544c-7961-4516-a47c-e65483a68fac" />
 
 
 ## Add this Connection to your Resolutions file
@@ -126,29 +125,33 @@ Do this:
 
 If you plan to upgrade an ADF ExecutePipeline Activity, you’ll need to add a **CredentialConnectionId** to your Resolutions. Use the Fabric interface to create or find a Credential Connection:
 
-1. Select the **gear icon** in the upper-right corner and choose **Manage connections and gateways**.  
+1. Select the **gear icon** in the upper-right corner and choose **Manage connections and gateways**. 
 
-2. Go to the **Connections** tab and select **+ New** at the top of the screen:  
+<img width="400" height="878" alt="Workspace_Settings" src="https://github.com/user-attachments/assets/40acbce6-133a-4182-b4bf-c1c5b64886ca" />
 
-3. In the **New Connection** pane:  
+1. Go to the **Connections** tab and select **+ New** at the top of the screen: 
+
+<img width="1105" height="520" alt="Create_new_connection" src="https://github.com/user-attachments/assets/7d6ebbba-3119-4a53-9d18-7be7dfd7fb23" />
+
+1. In the **New Connection** pane:  
    - Enter a name for your connection.  
    - Choose **Fabric Data Pipelines** as the **Connection Type**.  
    - Select **Edit credentials**: 
 
 <img width="533" height="1140" alt="Credential_Connection" src="https://github.com/user-attachments/assets/7fa2df3d-d6e3-406c-baca-5966059ee4a7" />
 
-4. When the browser window opens, select your account.
+1. When the browser window opens, select your account.
 
-5. The **New Connection** pane now looks like this:
+1. The **New Connection** pane now looks like this:
 
 <img width="537" height="1142" alt="Create_Credential_Connection" src="https://github.com/user-attachments/assets/5cb42ed7-5895-4347-8abe-ba320a105480" />
 
-6. Select **Create**.
+1. Select **Create**.
 
-7. The **Settings** pane appears. Copy the **Connection ID**:
+1. The **Settings** pane appears. Copy the **Connection ID**:
  <img width="531" height="1227" alt="Copy_Credential_ConnectionID" src="https://github.com/user-attachments/assets/c3c96d91-a4a7-4b0b-81a6-004202f3ecf5" />
 
-8. Paste that Connection GUID into your Resolutions file like this:
+1. Paste that Connection GUID into your Resolutions file like this:
 
 ```
 {
@@ -160,32 +163,34 @@ If you plan to upgrade an ADF ExecutePipeline Activity, you’ll need to add a *
 
 # A Web v2 Connection
 
-ADF Web and WebHook Activities use a full URL in the Activity.  
-Fabric requires a Fabric Connection and a **relative URL** instead.
+ADF Web and WebHook Activities include the full URL in the Activity. Fabric works differently—it uses a Fabric Connection and a relative URL.
 
-When upgrading an ADF Pipeline with Web or WebHook Activity:
+If you’re upgrading an ADF Pipeline with a Web or WebHook Activity, you’ll need to create or find a Web v2 Fabric Connection and add its GUID to your Resolutions file.
 
-- Create or find a **Web v2 Fabric Connection**.
-- Add the **Connection GUID** to the **Resolutions** file.
-- The upgrader replaces the **Host Name** with the **Connection ID**.
-
-Example:  
-`https://contoso.com/admin/organize` becomes a relative URL `admin/organize` using the Connection for `https://contoso.com/admin`.
+Currently, the upgrader only replaces the Host Name with a Connection ID. For example:
+https://contoso.com/admin/organize → Connection to https://contoso.com + relative URL /admin/organize.
 
 
-To make a Web v2 Connection:
-1) Click on the "gear" in the upper-right and select "Manage connections and gateways".
-2) If you don't see this menu item, then you need to click on the _other_ gear.
-3) Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
+### Create a Web v2 Connection
+1. Select the gear icon in the upper-right corner and choose Manage connections and gateways.
+<img width="400" height="878" alt="Workspace_Settings" src="https://github.com/user-attachments/assets/b85df1a1-8782-4fba-8fc5-cb92fa0cc47f" />
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d98f4967-821a-46ac-be02-758596559d0a)
+1. Create a new connection by selecting the "Connections" tab and clicking the "+ New" on the top of the screen:
 
-4) In the New Connection pane that appears, give your connection a name, select `Web v2` as the "Connection Type", fill in the Hostname and the authorization, and click Create:
+<img width="1105" height="520" alt="Create_new_connection" src="https://github.com/user-attachments/assets/4ebd3b6d-fc68-4b75-a4f2-9f8100748b13" />
 
-![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/d1177124-75c6-4a6b-8676-e8cb5beac60b)
 
-5) The New Connection pane will be replaced by a Settings pane.
-6) Copy the Connection ID and paste that Connection GUID into the Resolution in your Resolutions file:
+1. In the New Connection pane:
+
+- Enter a name for your connection
+- Choose Web v2 as the Connection Type
+- Fill in the Hostname and authorization
+- Select Create
+
+<img width="535" height="1235" alt="CreateWebv2Connection" src="https://github.com/user-attachments/assets/5f391fd9-dd90-47eb-a516-84bae12b620f" />
+
+1. The Settings pane appears. Copy the Connection ID.
+1. Copy the Connection ID and add it to your Resolutions file:
 
 ```
 {
