@@ -12,6 +12,7 @@ Global configuration and parameters aren’t supported.
 - Azure SQL Database
 - ADLS Gen2: JSON, Delimited Text, and Binary formats
 - Azure Function: Function app URL
+- Azure Cosmos DB for NoSQL (Azure Cosmos DB v2)
 
 ## Next in Priority
 - Other Blob file formats (Avro, etc.)
@@ -30,3 +31,7 @@ Global configuration and parameters aren’t supported.
 - Lookup
 - Switch
 - SqlServerStoredProcedure
+- WebHook
+- Fail
+- Synapse Notebook
+- Azure Data Explorer (KQL on Fabric)
