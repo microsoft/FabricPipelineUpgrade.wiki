@@ -1,6 +1,6 @@
-# Upgrading a Pipeline? You’ll Need Your Fabric Workspace ID
+# Upgrading a Pipeline? You’ll either need your Fabric Workspace ID or Workspace Name
 
-Before upgrading a pipeline in Microsoft Fabric, make sure you have your **Workspace ID** ready. The steps vary depending on whether you're using **My Workspace** or another workspace.
+If you'd like to use **Workspace ID**, the steps vary depending on whether you're using **My Workspace** or another workspace.
 
 
 ## Find Your Workspace ID (Not "My Workspace")
