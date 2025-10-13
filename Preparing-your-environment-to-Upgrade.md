@@ -40,5 +40,4 @@ Run this command to confirm the module loaded correctly:
 Get-Command -Module Microsoft.FabricPipelineUpgrade
 ```
 You should see output similar to this. Version number would be based on the latest published version:
-<img width="1099" height="216" alt="VerifyPSInstallation" src="https://github.com/user-attachments/assets/808de11f-9c3e-46bb-974b-675d73cbe1af" />
-
+<img width="1749" height="296" alt="image" src="https://github.com/user-attachments/assets/9ae16e3c-ed9c-4134-8035-2e18f008ec02" />
