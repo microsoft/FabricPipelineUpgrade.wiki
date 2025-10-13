@@ -18,7 +18,7 @@ If you’re not sure, your region is prod. That’s the default, so you can skip
 
 ### Find your workspace ID
 See [How To: Find your Fabric Workspace ID](https://github.com/microsoft/FabricUpgrade/wiki/How-To:-Find-your-Fabric-Workspace-ID).
-Add the ID to your text file. If you'd like to use workspace name instead of workspace ID, then the cmdlet would require FactoryResourceID and AzureToken to be provided. Details in the section "Cmdlet when using workspace name instead of workspace ID".
+Add the ID to your text file. If you'd like to use workspace name instead of workspace ID, then the cmdlet would require FactoryResourceID and AzureToken to be provided. Details in the section "Using workspace name instead of workspace ID".
 
 ## Sign In to Azure and Set Context
 Run these commands in PowerShell to sign in and set your subscription and tenant for subsequent Az cmdlets:
@@ -59,7 +59,7 @@ If your region is prod, you can skip the -Region parameter
 Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $adfSecureToken | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricSecureToken
 ```
 
-## Cmdlet when using workspace name instead of workspace ID
+## Using workspace name instead of workspace ID
 
 ```
 Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $adfSecureToken | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceName> -FactoryResourceID /subscriptions/<your subscription ID>/resourceGroups/<your Resource Group Name>/providers/MicrosodtDataFactory/factories/<your Factory Name> -Token $fabricSecureToken -AzureToken $adfSecureToken
