@@ -68,7 +68,8 @@ Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <you
 ## Enable detailed logging
 Append this parameter to your cmdlet to enable verbose logging
 
-```-EnableVerboseLogging
+```
+-EnableVerboseLogging
 ```
 
 Refer to the [Tutorial](https://github.com/microsoft/FabricPipelineUpgrade/wiki/The-FabricPipelineUpgrade-Tutorial) for further details.
