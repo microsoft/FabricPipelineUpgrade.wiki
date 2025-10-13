@@ -1,16 +1,11 @@
 
 # Prepare Your Environment for Fabric Pipeline Upgrade
 
-Before you start upgrading pipelines, [verify](https://review.learn.microsoft.com/en-us/fabric/data-factory/migrate-pipelines-powershell-upgrade-module-tutorial?branch=pr-en-us-10670#verify-your-installation) your environment has the required tools and modules:
-
-[PowerShell 7.4.2 (x64) or later](https://review.learn.microsoft.com/en-us/fabric/data-factory/migrate-pipelines-powershell-upgrade-module-tutorial?branch=pr-en-us-10670#install-powershell-742-x64-or-later)
-[FabricPipelineUpgrade module](https://review.learn.microsoft.com/en-us/fabric/data-factory/migrate-pipelines-powershell-upgrade-module-tutorial?branch=pr-en-us-10670#install-and-import-the-fabricpipelineupgrade-module)
-
----
+Before you start upgrading pipelines, verify your environment has the required tools and modules:
 
 ## Install PowerShell 7.4.2 (x64) or Later
 
-To proceed, you’ll need **PowerShell 7.4.2 or higher installed on your machine. 
+You’ll need **PowerShell 7.4.2 or higher installed on your machine. 
 
 [Download PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4)
 
@@ -18,28 +13,29 @@ To proceed, you’ll need **PowerShell 7.4.2 or higher installed on your machine
 
 ## Install and Import the `FabricPipelineUpgrade` Module
 
-1. Open **PowerShell 7 (x64)**  
-   Click the Start menu and search for **PowerShell 7**. Look for this icon:
+1. Open PowerShell 7 (x64).
+
+Select the Start menu, search for **PowerShell 7**, open the app's context menu, and select **Run as administrator**.
 
 ![image](https://github.com/microsoft/FabricUpgrade/assets/85350198/8744d3fb-40d6-4e2c-88ac-563ab32ea4c9)
 
  Right-click and choose **Run as administrator** for elevated permissions.
 
-2. In the PowerShell window, run the following command to install the module:
+2. In the elevated PowerShell window, install the module from the PowerShell Gallery:
 
 ```
 Install-Module Microsoft.FabricPipelineUpgrade -Repository PSGallery -SkipPublisherCheck
 ```
-3. Once installed, import the module:
+3. Import the module into your session:
 ```
 Import-Module Microsoft.FabricPipelineUpgrade
 ```
-If you encounter a signing or execution policy error, run the below command and try importing the module again.
+If you see a signing or execution policy error, run this command and then import the module again:
 ```
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 ## Verify Your Installation
-To confirm everything is set up correctly, run:
+Run this command to confirm the module loaded correctly:
 ```
 Get-Command -Module Microsoft.FabricPipelineUpgrade
 ```
