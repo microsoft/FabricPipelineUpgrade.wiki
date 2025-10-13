@@ -18,10 +18,14 @@ CopyActivity for supported datasets
 ExecutePipeline (converted to Fabric InvokePipeline Activity)  
 IfCondition  
 Wait  
-Web    
+Web  
 SetVariable  
-Azure Function  
+Azure Function   
 ForEach  
 Lookup  
 Switch  
 SqlServerStoredProcedure  
+WebHook  
+Fail  
+Synapse Notebook  
+Azure Data Explorer (KQL on Fabric) 
