@@ -14,11 +14,11 @@ Azure Function: Function app URL
 
 
 # Currently supported activities
-CopyActivity for supported datasets
-ExecutePipeline (converted to Fabric InvokePipeline Activity)
-IfCondition
-Wait
-Web
+CopyActivity for supported datasets  
+ExecutePipeline (converted to Fabric InvokePipeline Activity)  
+IfCondition  
+Wait  
+Web  
 SetVariable
 Azure Function
 ForEach
