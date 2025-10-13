@@ -65,7 +65,7 @@ Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <you
 Import-AdfFactory -SubscriptionId <your subscription ID> -ResourceGroupName <your Resource Group Name> -FactoryName <your Factory Name> -PipelineName  <your Pipeline Name> -AdfToken $adfSecureToken | ConvertTo-FabricResources | Import-FabricResolutions -ResolutionsFilename "<path to your resolutions file>" | Export-FabricResources -Region <region> -Workspace <workspaceName> -FactoryResourceID /subscriptions/<your subscription ID>/resourceGroups/<your Resource Group Name>/providers/MicrosodtDataFactory/factories/<your Factory Name> -Token $fabricSecureToken -AzureToken $adfSecureToken
 ```
 
-## Enable detailed logging
+## Enable detailed logging for troubleshooting
 Append this parameter to your cmdlet to enable verbose logging
 
 ```
