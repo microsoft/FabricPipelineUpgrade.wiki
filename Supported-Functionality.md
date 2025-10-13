@@ -18,10 +18,10 @@ CopyActivity for supported datasets
 ExecutePipeline (converted to Fabric InvokePipeline Activity)  
 IfCondition  
 Wait  
-Web  
-SetVariable
-Azure Function
-ForEach
-Lookup
-Switch
-SqlServerStoredProcedure
+Web    
+SetVariable  
+Azure Function  
+ForEach  
+Lookup  
+Switch  
+SqlServerStoredProcedure  
