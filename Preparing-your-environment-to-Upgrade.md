@@ -1,7 +1,10 @@
 
 # Prepare Your Environment for Fabric Pipeline Upgrade
 
-Before you begin upgrading pipelines, make sure your environment is ready with the right tools and modules.
+Before you start upgrading pipelines, [verify](https://review.learn.microsoft.com/en-us/fabric/data-factory/migrate-pipelines-powershell-upgrade-module-tutorial?branch=pr-en-us-10670#verify-your-installation) your environment has the required tools and modules:
+
+[PowerShell 7.4.2 (x64) or later](https://review.learn.microsoft.com/en-us/fabric/data-factory/migrate-pipelines-powershell-upgrade-module-tutorial?branch=pr-en-us-10670#install-powershell-742-x64-or-later)
+[FabricPipelineUpgrade module](https://review.learn.microsoft.com/en-us/fabric/data-factory/migrate-pipelines-powershell-upgrade-module-tutorial?branch=pr-en-us-10670#install-and-import-the-fabricpipelineupgrade-module)
 
 ---
 
