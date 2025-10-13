@@ -7,11 +7,13 @@ In this Tutorial, you will learn:
 4) How to interpret and handle any Alerts.
 
 # Prerequisites
-Before you begin, you will need some workspaces. This document does _not_ describe how to make or find these workspaces.
+To get started, you must complete the following prerequisites:
 
-You will need an ADF Workspace, and you will need to "navigate" to that Workspace in ADF Studio.
-
-You will need a Fabric Workspace, and you will need to "navigate" to that Workspace in Fabric UX.
+Tenant: Your ADF and Fabric workspace must be in the same Microsoft Entra ID tenant.
+Fabric: A tenant account with an active Fabric subscription - [Create an account for free](https://review.learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial).
+Fabric workspace recommendations (Optional): We recommend using a new [Fabric workspace](https://review.learn.microsoft.com/en-us/fabric/fundamentals/workspaces) in the same region as your ADF for upgrades for best performance.
+Permissions: [Read access to the ADF workspace and items](https://review.learn.microsoft.com/en-us/azure/data-factory/concepts-roles-permissions#scope-of-the-data-factory-contributor-role) you’ll migrate and [Contributor or higher rights in the Fabric workspace](https://review.learn.microsoft.com/en-us/fabric/security/permission-model#workspace-roles) you’ll write to.
+Network and auth: Make sure you can sign in to both Azure and Fabric from your machine (interactive or service principal).
 
 # Prepare to Upgrade
 See [Preparing your environment to Upgrade](https://github.com/microsoft/FabricPipelineUpgrade/wiki/Preparing-your-environment-to-Upgrade).
