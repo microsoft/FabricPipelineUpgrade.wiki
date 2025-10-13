@@ -7,10 +7,11 @@ pipeline().Pipeline isn’t currently supported.
 
 
 # Currently supported datasets and linked services
-Blob: JSON, Delimited Text, and Binary formats
-Azure SQL Database
-ADLS Gen2: JSON, Delimited Text, and Binary formats
-Azure Function: Function app URL
+Blob: JSON, Delimited Text, and Binary formats  
+Azure SQL Database  
+ADLS Gen2: JSON, Delimited Text, and Binary formats  
+Azure Function: Function app URL  
+Azure Cosmos DB for NoSQL (Azure Cosmos DB v2)  
 
 
 # Currently supported activities
